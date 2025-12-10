@@ -62,7 +62,7 @@ erDiagram
 
 <img width="887" height="639" alt="image" src="https://github.com/user-attachments/assets/17f4adb8-7c2f-44c8-a328-38954cf317d1" />
 
-###Esquema SQL inicial / Migraciones (ejemplo MySQL + Laravel Eloquent)
+### Esquema SQL inicial / Migraciones (ejemplo MySQL + Laravel Eloquent)
 
 CREATE TABLE roles (
   id INT AUTO_INCREMENT PRIMARY KEY,
