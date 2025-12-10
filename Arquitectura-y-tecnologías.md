@@ -3,7 +3,7 @@
 - Autenticación: JWT (API) + cookies/secure storage en cliente
 - Despliegue: Docker Compose (servicios: app, db, redis, nginx) + CI (GitHub Actions) => hosting (DigitalOcean, AWS, Railway, etc.)
 
-### Stack recomendado
+### Stack
 - Frontend: React (Vite o Create React App) + TypeScript opcional
   - UI: TailwindCSS + shadcn/ui (opcional)
   - Estado: React Query para datos, Zustand o Redux Toolkit si se necesita
