@@ -5,4 +5,4 @@ Este repositorio contiene el proyecto **Car-Hero**, una aplicación para gestion
 **Stack principal**: Frontend (React), Backend (Laravel), BD (MySQL).  
 Documentación en este wiki: funcionalidades, arquitectura, ER, API, despliegue y flujo de trabajo.
 
-Estado: *Anteproyecto / Prototipo de alta fidelidad / Implementación inicial*
+
