@@ -5,12 +5,12 @@
 
 ### Stack
 - Frontend: React (Vite o Create React App) + TypeScript opcional
-  - UI: TailwindCSS + shadcn/ui (opcional)
-  - Estado: React Query para datos, Zustand o Redux Toolkit si se necesita
+  - UI: TailwindCSS
+  - Estado: React Query para datos
   - Rutas: react-router
 - Backend: Laravel 10+ (PHP 8.1+) 
   - Auth: sanctum o JWT (tymon/jwt-auth)
   - ORM: Eloquent
   - Tests: PHPUnit
 - DB: MySQL 8
-- Otros: Redis (caching/queues), Horizon (si se usa queues), Mailtrap/SendGrid para emails
+
