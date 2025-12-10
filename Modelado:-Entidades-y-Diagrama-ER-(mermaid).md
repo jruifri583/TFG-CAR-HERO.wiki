@@ -1,4 +1,4 @@
-Explicación textual
+### Explicación textual
 
 roles: define los tipos de usuario (admin, cliente, empleado, usuario).
 
