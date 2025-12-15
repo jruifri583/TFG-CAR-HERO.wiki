@@ -5,7 +5,7 @@ Este repositorio contiene el proyecto **Car-Hero**, una aplicación para gestion
 **Stack principal**: Frontend (React), Backend (Laravel), BD (MySQL).  
 Documentación en este wiki: funcionalidades, arquitectura, ER, API, despliegue y flujo de trabajo.
 
-# Autor: JOSE CARLOS RUIZ FRIAS
+## Autor: JOSE CARLOS RUIZ FRIAS
 
 Email: [jruifri583@g.educaand.es](mailto:jruifri583@g.educaand.es)
 
