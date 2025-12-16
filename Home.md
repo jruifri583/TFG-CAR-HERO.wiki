@@ -1,1 +1,19 @@
-Welcome to the CAR-HERO wiki!
+# Car-Hero — Gestión de recogida de vehículos para ITV
+
+Este repositorio contiene el proyecto **Car-Hero**, una aplicación para gestionar la recogida de vehículos solicitada por clientes, asignación por parte del administrador a empleados (por ubicación), traslado a ITV, seguimiento y devolución al cliente.
+
+**Stack principal**: Frontend (React), Backend (Laravel), BD (MySQL).  
+Documentación en este wiki: funcionalidades, arquitectura, ER, API, despliegue y flujo de trabajo.
+
+## Autor: JOSE CARLOS RUIZ FRIAS
+
+Email: [jruifri583@g.educaand.es](mailto:jruifri583@g.educaand.es)
+
+Repositorio: github.com/tu-usuario/car-hero
+
+Fecha: 2025-12-10
+
+## Título: Car-Hero — Plataforma de gestión de recogida y transporte de vehículos para ITV
+
+Temática: App para empresas que recogen vehículos en la ubicación del cliente, los llevan a la inspección técnica (ITV) y posteriormente los devuelven.
+
