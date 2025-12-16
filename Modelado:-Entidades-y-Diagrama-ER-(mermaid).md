@@ -2,11 +2,11 @@
 
 roles: define los tipos de usuario (admin, cliente, empleado, usuario).
 
-users: tabla principal con todos los usuarios; referencia a roles.
+usuarios: tabla principal con todos los usuarios; referencia a roles.
 
-vehicles: vehículos registrados por usuarios (clientes).
+vehiculos: vehículos registrados por usuarios (clientes).
 
-requests: solicitudes de recogida, con referencia al cliente y al empleado asignado.
+peticiones: solicitudes de recogida, con referencia al cliente y al empleado asignado.
 
 itv_records: registro de ITV vinculado a cada solicitud.
 
