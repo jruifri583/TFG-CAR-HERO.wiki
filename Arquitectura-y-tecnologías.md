@@ -4,12 +4,12 @@
 - Despliegue: Docker Compose (servicios: app, db, redis, nginx) + CI (GitHub Actions) => hosting (DigitalOcean, AWS, Railway, etc.)
 
 ### Stack
-- Frontend: React (Vite o Create React App) + TypeScript opcional
+- Frontend: React (Vite)
   - UI: TailwindCSS
   - Estado: React Query para datos
   - Rutas: react-router
 - Backend: Laravel 10+ (PHP 8.1+) 
-  - Auth: sanctum o JWT (tymon/jwt-auth)
+  - Auth: JWT (tymon/jwt-auth)
   - ORM: Eloquent
   - Tests: PHPUnit
 - DB: MySQL 8
