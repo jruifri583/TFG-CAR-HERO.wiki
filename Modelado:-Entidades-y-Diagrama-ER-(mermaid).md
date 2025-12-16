@@ -12,6 +12,9 @@ registros_itv: registro de ITV vinculado a cada solicitud.
 
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
+<img width="1536" height="1024" alt="er" src="https://github.com/user-attachments/assets/6aa42ac6-0bce-4767-8205-980e57c6db21" />
+
+
 
 
 
