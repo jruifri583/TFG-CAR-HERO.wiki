@@ -10,7 +10,7 @@ peticiones: solicitudes de recogida, con referencia al cliente y al empleado asi
 
 registros_itv: registro de ITV vinculado a cada solicitud.
 
-pagos: tabla 
+pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
 
 
