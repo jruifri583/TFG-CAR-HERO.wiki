@@ -3,7 +3,6 @@
 CREATE TABLE roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) UNIQUE NOT NULL,
-    descripcion VARCHAR(150)
 );
 
 ### TABLA: usuarios
