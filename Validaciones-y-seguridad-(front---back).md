@@ -6,7 +6,7 @@ Validaciones importantes:
 - Estados de request: validación de transiciones permitidas (ej: no pasar de 'finalizado' a otro estado).
 
 Seguridad:
-- Autenticación por token (Sanctum o JWT).
+- Autenticación por token (JWT).
 - HTTPS obligatorio en producción.
 - Rate limiting en endpoints sensibles (login).
 - Sanitizar inputs y usar prepared statements (Eloquent lo hace).
