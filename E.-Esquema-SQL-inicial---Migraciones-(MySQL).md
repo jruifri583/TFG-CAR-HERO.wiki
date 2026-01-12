@@ -9,10 +9,11 @@ CREATE TABLE roles (
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150) NOT NULL,
+    apellidos VARCHAR(250),
     email VARCHAR(150) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    nif VARCHAR(20) UNIQUE NOT NULL,
     telefono VARCHAR(50),
-    nif VARCHAR(20),
     imagen VARCHAR(255),
     direccion VARCHAR(255),
     rol_id INT NOT NULL,
@@ -53,8 +54,8 @@ CREATE TABLE solicitudes (
     ) DEFAULT 'pendiente',
     estado_itv ENUM(
         'pendiente',
-        'apto',
-        'no_apto'
+        'favorable',
+        'desfavorable'
     ) DEFAULT 'pendiente',
     fecha_programada DATETIME,
     fecha_recogida DATETIME,
@@ -72,9 +73,7 @@ CREATE TABLE registros_itv (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
     fecha_itv DATE,
-    resultado ENUM('apto','no_apto'),
-    defectos_leves TEXT,
-    defectos_graves TEXT,
+    resultado ENUM('favorable','desfavorable'),
     observaciones TEXT,
     FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
 );
