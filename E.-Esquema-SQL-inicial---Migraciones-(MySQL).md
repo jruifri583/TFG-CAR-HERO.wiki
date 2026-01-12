@@ -58,9 +58,9 @@ CREATE TABLE solicitudes (
         'desfavorable'
     ) DEFAULT 'pendiente',
     fecha_programada DATETIME,
-    fecha_recogida DATETIME,
-    fecha_itv DATETIME,
-    fecha_entrega DATETIME,
+    hora_recogida DATETIME,
+    hora_itv DATETIME,
+    hora_entrega DATETIME,
     precio DECIMAL(10,2),
     notas TEXT,
     FOREIGN KEY (cliente_id) REFERENCES usuarios(id),
