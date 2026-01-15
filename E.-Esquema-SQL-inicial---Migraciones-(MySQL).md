@@ -8,15 +8,18 @@ CREATE TABLE roles (
 ### TABLA: usuarios
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(150) NOT NULL,
-    apellidos VARCHAR(250),
     email VARCHAR(150) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    nif VARCHAR(20) UNIQUE NOT NULL,
-    telefono VARCHAR(50),
-    imagen VARCHAR(255),
-    direccion VARCHAR(255),
-    rol_id INT NOT NULL,
+    nombre VARCHAR(150) NULL,
+    apellidos VARCHAR(250) NULL,
+    nif VARCHAR(20) NULL,
+    telefono VARCHAR(50) NULL,
+    direccion VARCHAR(255) NULL,
+    imagen VARCHAR(255) NULL,
+    rol_id INT NOT NULL DEFAULT 3,
+    activo BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 
@@ -26,13 +29,13 @@ CREATE TABLE vehiculos (
     usuario_id INT NOT NULL,
     matricula VARCHAR(20) UNIQUE NOT NULL,
     vin VARCHAR(20) UNIQUE NOT NULL,
-    imagen VARCHAR(255),
-    marca VARCHAR(100),
-    modelo VARCHAR(100),
-    antiguedad YEAR,
-    kilometros INT,
-    fecha_ultima_itv DATE,
-    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    imagen VARCHAR(255) NULL,
+    marca VARCHAR(100) NULL,
+    modelo VARCHAR(100) NULL,
+    antiguedad YEAR NULL,
+    kilometros INT NULL,
+    fecha_ultima_itv DATE NULL,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
 );
 
 ### TABLA: solicitudes
@@ -42,40 +45,31 @@ CREATE TABLE solicitudes (
     vehiculo_id INT NOT NULL,
     empleado_id INT NULL,
     direccion_recogida VARCHAR(255) NOT NULL,
-    latitud DECIMAL(10,7),
-    longitud DECIMAL(10,7),
+    latitud DECIMAL(10,7) NULL,
+    longitud DECIMAL(10,7) NULL,
     estado_servicio ENUM(
-        'pendiente',
-        'asignado',
-        'en_recogida',
-        'en_itv',
-        'retornando',
-        'finalizado'
+        'pendiente', 'asignado', 'en_recogida', 'en_itv', 'retornando', 'finalizado'
     ) DEFAULT 'pendiente',
-    resolucion_itv ENUM(
-        'pendiente',
-        'favorable',
-        'desfavorable'
-    ) DEFAULT 'pendiente',
-    fecha_programada DATETIME,
-    hora_recogida DATETIME,
-    hora_itv DATETIME,
-    hora_entrega DATETIME,
-    precio DECIMAL(10,2),
-    notas TEXT,
-    FOREIGN KEY (cliente_id) REFERENCES usuarios(id),
-    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id),
-    FOREIGN KEY (empleado_id) REFERENCES usuarios(id)
+    resolucion_itv ENUM('pendiente', 'favorable', 'desfavorable') DEFAULT 'pendiente',
+    fecha_programada DATETIME NULL,
+    hora_recogida DATETIME NULL,
+    hora_itv DATETIME NULL,
+    hora_entrega DATETIME NULL,
+    precio DECIMAL(10,2) NULL,
+    notas TEXT NULL,
+    FOREIGN KEY (cliente_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE SET NULL,
+    FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL
 );
 
 ### TABLA: registros_itv
 CREATE TABLE registros_itv (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
-    fecha_itv DATE,
-    resultado ENUM('favorable','desfavorable'),
-    observaciones TEXT,
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
+    fecha_itv DATE NOT NULL,
+    resultado ENUM('favorable','desfavorable') NOT NULL,
+    observaciones TEXT NULL,
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE SET NULL
 );
 
 ### TABLA: pagos
@@ -83,6 +77,7 @@ CREATE TABLE pagos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
     importe DECIMAL(10,2) NOT NULL,
-    metodo_pago ENUM('tarjeta','efectivo','transferencia'),
+    metodo_pago ENUM('tarjeta','efectivo','transferencia') NULL,
     estado ENUM('pendiente','pagado','cancelado') DEFAULT 'pendiente',
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE SET NULL
+);
