@@ -2,7 +2,7 @@
 - Automatizar la gestión de recogidas de vehículos solicitadas por clientes.
 - Facilitar la asignación automática/manual de empleados según proximidad/ubicación.
 - Registrar el flujo completo: solicitud, recogida, traslado a ITV, inspección, devolución.
-- Control de roles y accesos (Admin, Empleado, Cliente, Usuario).
+- Control de roles y accesos (Admin, Empleado, Cliente).
 - Interfaz responsive, accesible y validación robusta de formularios.
 
 ### Alcance
