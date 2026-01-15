@@ -37,7 +37,7 @@ Empleado
 
 ### Despliegue y entorno
 
-El proyecto utiliza Docker Compose para definir y ejecutar el entorno de desarrollo local, garantizando consistencia entre los distintos servicios y facilitando la puesta en marcha del sistema.
+El proyecto utiliza Docker Compose para definir y ejecutar el entorno de desarrollo local, garantizando consistencia entre los distintos servicios y facilitando la puesta en marcha del sistema. Cada servicio cuenta con su Dockerfile independiente para la construcción de contenedores.
 
 El entorno contenerizado está compuesto por los siguientes servicios:
 - Backend: API REST desarrollada con Laravel
