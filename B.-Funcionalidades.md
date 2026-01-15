@@ -11,7 +11,7 @@
 
 ### Mapeo de roles y vistas
 - **Admin**
-  - Vistas: Dashboard, Gestión usuarios, Gestión empleados, Solicitudes (todo), Asignar empleados, Reportes.
+  - Vistas: Dashboard, Gestión usuarios, Gestión vehículos, Solicitudes (todo), Asignar empleados, Reportes.
   - Acciones: CRUD en casi todas las entidades, asignación, gestión de roles.
 - **Cliente**
   - Vistas: Crear solicitud de recogida, Mis solicitudes, Historial de vehículos, Perfil.
