@@ -41,7 +41,7 @@ CREATE TABLE vehiculos (
 ### TABLA: solicitudes
 CREATE TABLE solicitudes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    cliente_id INT NOT NULL,
+    cliente_id INT NULL,
     vehiculo_id INT NOT NULL,
     empleado_id INT NULL,
     direccion_recogida VARCHAR(255) NOT NULL,
