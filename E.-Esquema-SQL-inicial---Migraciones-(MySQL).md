@@ -2,7 +2,7 @@
 ### TABLA: roles
 CREATE TABLE roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(50) UNIQUE NOT NULL,
+    nombre VARCHAR(50) UNIQUE NOT NULL
 );
 
 ### TABLA: usuarios
@@ -35,7 +35,7 @@ CREATE TABLE vehiculos (
     antiguedad YEAR NULL,
     kilometros INT NULL,
     fecha_ultima_itv DATE NULL,
-    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
 );
 
 ### TABLA: solicitudes
@@ -58,7 +58,7 @@ CREATE TABLE solicitudes (
     precio DECIMAL(10,2) NULL,
     notas TEXT NULL,
     FOREIGN KEY (cliente_id) REFERENCES usuarios(id) ON DELETE SET NULL,
-    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE SET NULL,
+    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE CASCADE,
     FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL
 );
 
@@ -69,7 +69,7 @@ CREATE TABLE registros_itv (
     fecha_itv DATE NOT NULL,
     resultado ENUM('favorable','desfavorable') NOT NULL,
     observaciones TEXT NULL,
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE SET NULL
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
 );
 
 ### TABLA: pagos
@@ -79,5 +79,5 @@ CREATE TABLE pagos (
     importe DECIMAL(10,2) NOT NULL,
     metodo_pago ENUM('tarjeta','efectivo','transferencia') NULL,
     estado ENUM('pendiente','pagado','cancelado') DEFAULT 'pendiente',
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE SET NULL
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
 );
