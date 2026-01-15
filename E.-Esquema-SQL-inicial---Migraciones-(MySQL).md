@@ -29,7 +29,7 @@ CREATE TABLE vehiculos (
     imagen VARCHAR(255),
     marca VARCHAR(100),
     modelo VARCHAR(100),
-    anio YEAR,
+    antiguedad YEAR,
     kilometros INT,
     fecha_ultima_itv DATE,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
@@ -52,7 +52,7 @@ CREATE TABLE solicitudes (
         'retornando',
         'finalizado'
     ) DEFAULT 'pendiente',
-    estado_itv ENUM(
+    resolucion_itv ENUM(
         'pendiente',
         'favorable',
         'desfavorable'
