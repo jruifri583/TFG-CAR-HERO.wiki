@@ -67,31 +67,20 @@ Laravel proporciona una estructura robusta, segura y ampliamente utilizada en en
   - Alta compatibilidad en entornos cloud.
 
 La arquitectura del sistema permite desacoplar completamente la interfaz de usuario de la lógica de negocio, facilitando el mantenimiento y futuras ampliaciones del sistema.
-┌────────────────────┐
-│      Usuario       │
-│  (Navegador Web)   │
-└─────────┬──────────┘
-          │ HTTP / JSON
-          ▼
-┌────────────────────┐
-│     Frontend       │
-│  (Interfaz Web)    │
-└─────────┬──────────┘
-          │ API REST
-          ▼
-┌────────────────────┐
-│     Backend        │
-│   Laravel (API)    │
-│ - Controladores    │
-│ - Servicios        │
-│ - Eloquent ORM     │
-└─────────┬──────────┘
-          │ SQL
-          ▼
-┌────────────────────┐
-│   Base de Datos    │
-│      MySQL         │
-└────────────────────┘
+
+Usuario (Navegador)
+        |
+        | HTTP / JSON
+        v
+Frontend (Aplicación Web)
+        |
+        | API REST
+        v
+Backend (Laravel)
+        |
+        | ORM Eloquent / SQL
+        v
+Base de datos (MySQL)
 
 
 ### Librerias y herramientas
