@@ -12,3 +12,14 @@ GET | /api/usuarios | Listar usuarios
 GET | /api/usuarios/{id} | Ver usuario
 PUT | /api/usuarios/{id} | Actualizar usuario
 DELETE | /api/usuarios/{id} | Desactivar usuario
+
+Vehículos
+
+Método | Endpoint | Descripción
+-- | -- | --
+GET | /api/vehiculos | Listar vehículos
+POST | /api/vehiculos | Crear vehículo
+GET | /api/vehiculos/{id} | Ver vehículo
+PUT | /api/vehiculos/{id} | Actualizar vehículo
+DELETE | /api/vehiculos/{id} | Eliminar vehículo
+
