@@ -14,6 +14,14 @@ pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
 
 erDiagram
+    ROLES ||--o{ USUARIOS : "asigna a"
+    USUARIOS ||--o{ VEHICULOS : "posee"
+    USUARIOS ||--o{ SOLICITUDES : "cliente de"
+    USUARIOS ||--o{ SOLICITUDES : "empleado en"
+    VEHICULOS ||--o{ SOLICITUDES : "genera"
+    SOLICITUDES ||--|| REGISTROS_ITV : "registra"
+    SOLICITUDES ||--|| PAGOS : "contiene"
+
     ROLES {
         int id PK
         string nombre
@@ -79,13 +87,5 @@ erDiagram
         string estado
         int solicitud_id FK
     }
-
-    ROLES ||--o{ USUARIOS : tiene
-    USUARIOS ||--o{ VEHICULOS : posee
-    VEHICULOS ||--o{ SOLICITUDES : genera
-    USUARIOS ||--o{ SOLICITUDES : cliente
-    USUARIOS ||--o{ SOLICITUDES : empleado
-    SOLICITUDES ||--|| REGISTROS_ITV : registra
-    SOLICITUDES ||--|| PAGOS : paga
 
 
