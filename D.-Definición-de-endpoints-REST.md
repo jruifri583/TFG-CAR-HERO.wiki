@@ -23,3 +23,13 @@ GET | /api/vehiculos/{id} | Ver vehículo
 PUT | /api/vehiculos/{id} | Actualizar vehículo
 DELETE | /api/vehiculos/{id} | Eliminar vehículo
 
+Solicitudes
+Método | Endpoint | Descripción
+-- | -- | --
+GET | /api/solicitudes | Listar solicitudes
+POST | /api/solicitudes | Crear solicitud
+GET | /api/solicitudes/{id} | Ver solicitud
+PUT | /api/solicitudes/{id} | Actualizar estado
+DELETE | /api/solicitudes/{id} | Cancelar solicitud
+
+
