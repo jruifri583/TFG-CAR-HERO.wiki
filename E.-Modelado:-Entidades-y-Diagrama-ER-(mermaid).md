@@ -13,33 +13,42 @@ registros_itv: registro de ITV vinculado a cada solicitud.
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
 
-graph TD
-    %% Estilos de los nodos
-    classDef principal fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef secundario fill:#bbf,stroke:#333,stroke-width:1px;
+erDiagram
+    ROLES ||--o{ USUARIOS : " "
+    USUARIOS ||--o{ VEHICULOS : "posee"
+    VEHICULOS ||--o{ SOLICITUDES : "vincula"
+    USUARIOS ||--o{ SOLICITUDES : "cliente/staff"
+    SOLICITUDES ||--|| REGISTROS_ITV : "resultado"
+    SOLICITUDES ||--|| PAGOS : "factura"
 
-    subgraph Acceso
-        R[ROLES] ---|1:N| U[USUARIOS]
-    end
-
-    subgraph Activos
-        U ---|1:N| V[VEHICULOS]
-    end
-
-    subgraph Operaciones
-        V ---|1:N| S[SOLICITUDES]
-        U ---|Cliente| S
-        U ---|Empleado| S
-    end
-
-    subgraph Cierre
-        S ---|1:1| I[REGISTROS_ITV]
-        S ---|1:1| P[PAGOS]
-    end
-
-    %% Aplicar estilos
-    class U,V,S principal;
-    class R,I,P secundario;
+    ROLES {
+        int id PK
+        string nombre
+    }
+    USUARIOS {
+        int id PK
+        string email
+        int rol_id FK
+    }
+    VEHICULOS {
+        int id PK
+        string matricula
+        int usuario_id FK
+    }
+    SOLICITUDES {
+        int id PK
+        int cliente_id FK
+        int empleado_id FK
+        int vehiculo_id FK
+    }
+    REGISTROS_ITV {
+        int id PK
+        int solicitud_id FK
+    }
+    PAGOS {
+        int id PK
+        int solicitud_id FK
+    }
 
     ROLES {
         int id PK
