@@ -13,42 +13,7 @@ registros_itv: registro de ITV vinculado a cada solicitud.
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
 
-erDiagram
-    ROLES ||--o{ USUARIOS : " "
-    USUARIOS ||--o{ VEHICULOS : "posee"
-    VEHICULOS ||--o{ SOLICITUDES : "vincula"
-    USUARIOS ||--o{ SOLICITUDES : "cliente/staff"
-    SOLICITUDES ||--|| REGISTROS_ITV : "resultado"
-    SOLICITUDES ||--|| PAGOS : "factura"
 
-    ROLES {
-        int id PK
-        string nombre
-    }
-    USUARIOS {
-        int id PK
-        string email
-        int rol_id FK
-    }
-    VEHICULOS {
-        int id PK
-        string matricula
-        int usuario_id FK
-    }
-    SOLICITUDES {
-        int id PK
-        int cliente_id FK
-        int empleado_id FK
-        int vehiculo_id FK
-    }
-    REGISTROS_ITV {
-        int id PK
-        int solicitud_id FK
-    }
-    PAGOS {
-        int id PK
-        int solicitud_id FK
-    }
 
     ROLES {
         int id PK
