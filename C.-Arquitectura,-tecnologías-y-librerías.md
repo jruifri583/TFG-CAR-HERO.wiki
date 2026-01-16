@@ -66,6 +66,34 @@ Laravel proporciona una estructura robusta, segura y ampliamente utilizada en en
   - Integración directa con Eloquent.
   - Alta compatibilidad en entornos cloud.
 
+La arquitectura del sistema permite desacoplar completamente la interfaz de usuario de la lógica de negocio, facilitando el mantenimiento y futuras ampliaciones del sistema.
+┌────────────────────┐
+│      Usuario       │
+│  (Navegador Web)   │
+└─────────┬──────────┘
+          │ HTTP / JSON
+          ▼
+┌────────────────────┐
+│     Frontend       │
+│  (Interfaz Web)    │
+└─────────┬──────────┘
+          │ API REST
+          ▼
+┌────────────────────┐
+│     Backend        │
+│   Laravel (API)    │
+│ - Controladores    │
+│ - Servicios        │
+│ - Eloquent ORM     │
+└─────────┬──────────┘
+          │ SQL
+          ▼
+┌────────────────────┐
+│   Base de Datos    │
+│      MySQL         │
+└────────────────────┘
+
+
 ### Librerias y herramientas
 - Gestión de estado: Zustand. Utilizado para gestionar el estado global de la aplicación (usuario autenticado, rol, sesión), ofreciendo una solución ligera y sencilla.
 
