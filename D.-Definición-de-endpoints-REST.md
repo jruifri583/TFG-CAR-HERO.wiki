@@ -32,4 +32,13 @@ GET | /api/solicitudes/{id} | Ver solicitud
 PUT | /api/solicitudes/{id} | Actualizar estado
 DELETE | /api/solicitudes/{id} | Cancelar solicitud
 
+Pagos
+<html><head></head><body>
+Método | Endpoint | Descripción
+-- | -- | --
+POST | /api/pagos | Registrar pago
+GET | /api/pagos/{id} | Consultar pago
+
+</body></html>
+
 
