@@ -68,20 +68,7 @@ Laravel proporciona una estructura robusta, segura y ampliamente utilizada en en
 
 La arquitectura del sistema permite desacoplar completamente la interfaz de usuario de la lógica de negocio, facilitando el mantenimiento y futuras ampliaciones del sistema.
 
-Usuario (Navegador)
-        |
-        | HTTP / JSON
-        v
-Frontend (Aplicación Web)
-        |
-        | API REST
-        v
-Backend (Laravel)
-        |
-        | ORM Eloquent / SQL
-        v
-Base de datos (MySQL)
-
+<img width="258" height="327" alt="image" src="https://github.com/user-attachments/assets/b53e081a-50ba-46f8-aade-7c86a75d63c1" />
 
 ### Librerias y herramientas
 - Gestión de estado: Zustand. Utilizado para gestionar el estado global de la aplicación (usuario autenticado, rol, sesión), ofreciendo una solución ligera y sencilla.
