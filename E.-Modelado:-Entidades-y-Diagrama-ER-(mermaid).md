@@ -13,95 +13,79 @@ registros_itv: registro de ITV vinculado a cada solicitud.
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
 
+erDiagram
+    ROLES {
+        int id PK
+        string nombre
+    }
 
-┌──────────────┐
-│    roles     │
-├──────────────┤
-│ id (PK)      │
-│ nombre       │
-└──────┬───────┘
-       │ 1
-       │
-       │ N
-┌──────▼────────────┐
-│     usuarios      │
-├───────────────────┤
-│ id (PK)           │
-│ email             │
-│ password          │
-│ nombre            │
-│ apellidos         │
-│ nif               │
-│ telefono          │
-│ direccion         │
-│ imagen            │
-│ activo            │
-│ rol_id (FK)       │
-└──────┬────────────┘
-       │ 1
-       │
-       │ N
-┌──────▼────────────┐
-│    vehiculos      │
-├───────────────────┤
-│ id (PK)           │
-│ matricula         │
-│ vin               │
-│ imagen            │
-│ marca             │
-│ modelo            │
-│ antiguedad        │
-│ kilometros        │
-│ fecha_ultima_itv  │
-│ usuario_id (FK)   │
-└──────┬────────────┘
-       │ 1
-       │
-       │ N
-┌──────▼────────────┐
-│   solicitudes     │
-├───────────────────┤
-│ id (PK)           │
-│ direccion_recogida│
-│ latitud           │
-│ longitud          │
-│ estado_servicio   │
-│ resolucion_itv    │
-│ fecha_programada  │
-│ hora_recogida     │
-│ hora_itv          │
-│ hora_entrega      │
-│ precio            │
-│ notas             │
-│ cliente_id (FK)   │
-│ empleado_id (FK)  │
-│ vehiculo_id (FK)  │
-└──────┬────────────┘
-       │ 1
-       │
-       │ 1
-┌──────▼────────────┐
-│  registros_itv    │
-├───────────────────┤
-│ id (PK)           │
-│ fecha_itv         │
-│ resultado         │
-│ observaciones     │
-│ solicitud_id (FK) │
-└───────────────────┘
+    USUARIOS {
+        int id PK
+        string email
+        string password
+        string nombre
+        string apellidos
+        string nif
+        string telefono
+        string direccion
+        string imagen
+        boolean activo
+        int rol_id FK
+    }
 
-┌───────────────────┐
-│      pagos        │
-├───────────────────┤
-│ id (PK)           │
-│ importe           │
-│ metodo_pago       │
-│ estado            │
-│ solicitud_id (FK) │
-└───────────────────┘
+    VEHICULOS {
+        int id PK
+        string matricula
+        string vin
+        string imagen
+        string marca
+        string modelo
+        int antiguedad
+        int kilometros
+        date fecha_ultima_itv
+        int usuario_id FK
+    }
 
+    SOLICITUDES {
+        int id PK
+        string direccion_recogida
+        float latitud
+        float longitud
+        string estado_servicio
+        string resolucion_itv
+        datetime fecha_programada
+        datetime hora_recogida
+        datetime hora_itv
+        datetime hora_entrega
+        decimal precio
+        text notas
+        int cliente_id FK
+        int empleado_id FK
+        int vehiculo_id FK
+    }
 
+    REGISTROS_ITV {
+        int id PK
+        date fecha_itv
+        string resultado
+        text observaciones
+        int solicitud_id FK
+    }
 
+    PAGOS {
+        int id PK
+        decimal importe
+        string metodo_pago
+        string estado
+        int solicitud_id FK
+    }
 
+    ROLES ||--o{ USUARIOS : tiene
+    USUARIOS ||--o{ VEHICULOS : posee
+    VEHICULOS ||--o{ SOLICITUDES : genera
+    USUARIOS ||--o{ SOLICITUDES : cliente
+    USUARIOS ||--o{ SOLICITUDES : empleado
+    SOLICITUDES ||--|| REGISTROS_ITV : registra
+    SOLICITUDES ||--|| PAGOS : paga
 
 
