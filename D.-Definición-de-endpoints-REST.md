@@ -33,12 +33,18 @@ PUT | /api/solicitudes/{id} | Actualizar estado
 DELETE | /api/solicitudes/{id} | Cancelar solicitud
 
 Pagos
-<html><head></head><body>
 Método | Endpoint | Descripción
 -- | -- | --
 POST | /api/pagos | Registrar pago
 GET | /api/pagos/{id} | Consultar pago
 
-</body></html>
+Registros ITV
+Método | Endpoint | Descripción
+-- | -- | --
+POST | /api/registros-itv | Registrar resultado ITV
+GET | /api/registros-itv/{id} | Consultar resultado
+
+
+
 
 
