@@ -67,6 +67,7 @@ CREATE TABLE solicitudes (
     FOREIGN KEY (resolucion_id) REFERENCES resoluciones(id)
 );
 
+
 ### TABLA: estados
 CREATE TABLE estados (
     id INT AUTO_INCREMENT PRIMARY KEY,
