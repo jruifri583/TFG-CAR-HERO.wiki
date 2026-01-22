@@ -60,8 +60,8 @@ CREATE TABLE solicitudes (
     FOREIGN KEY (cliente_id) REFERENCES usuarios(id) ON DELETE SET NULL,
     FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE CASCADE,
     FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL,
-    FOREIGN KEY (estado_servicio_id) REFERENCES estados_servicio(id),
-    FOREIGN KEY (resolucion_itv_id) REFERENCES resoluciones_itv(id)
+    FOREIGN KEY (estado_id) REFERENCES estados(id),
+    FOREIGN KEY (resolucion_id) REFERENCES resoluciones(id)
 );
 
 ### TABLA: estados
@@ -73,7 +73,7 @@ CREATE TABLE estados (
 );
 
 ### TABLA: resoluciones_itv
-CREATE TABLE resoluciones_itv (
+CREATE TABLE resoluciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(30) NOT NULL UNIQUE,
     nombre VARCHAR(50) NOT NULL   (pendiente,favorable,desfavorable)
@@ -84,9 +84,10 @@ CREATE TABLE registros_itv (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
     fecha_itv DATE NOT NULL,
-    resultado ENUM('favorable','desfavorable') NOT NULL,
+    resolucion_id INT NOT NULL,
     observaciones TEXT NULL,
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE,
+    FOREIGN KEY (resolucion_id) REFERENCES resoluciones(id)
 );
 
 ### TABLA: pagos
@@ -94,7 +95,21 @@ CREATE TABLE pagos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
     importe DECIMAL(10,2) NOT NULL,
-    metodo_pago ENUM('tarjeta','efectivo','transferencia') NULL,
-    estado ENUM('pendiente','pagado','cancelado') DEFAULT 'pendiente',
-    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE
+    metodo_pago_id INT NULL,
+    estado_pago_id INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE,
+    FOREIGN KEY (metodo_pago_id) REFERENCES metodos_pago(id),
+    FOREIGN KEY (estado_pago_id) REFERENCES estados_pago(id)
+);
+
+### TABLA metodos_pago
+CREATE TABLE metodos_pago (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL UNIQUE
+);
+
+### TABLA estados_pago
+CREATE TABLE estados_pago (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL UNIQUE
 );
