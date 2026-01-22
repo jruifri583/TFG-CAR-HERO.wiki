@@ -1,12 +1,4 @@
 
-CREATE TABLE roles (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(50) UNIQUE NOT NULL
-);
-
-
-
-
 ### TABLA: roles
 CREATE TABLE roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -59,12 +51,15 @@ CREATE TABLE solicitudes (
     longitud DECIMAL(10,7) NULL,
     estado_id INT NOT NULL,
     resolucion_id INT NOT NULL,
+
     fecha_programada DATETIME NULL,
     hora_recogida DATETIME NULL,
     hora_itv DATETIME NULL,
     hora_entrega DATETIME NULL,
+
     precio DECIMAL(10,2) NULL,
     notas TEXT NULL,
+
     FOREIGN KEY (cliente_id) REFERENCES usuarios(id) ON DELETE SET NULL,
     FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE CASCADE,
     FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL,
