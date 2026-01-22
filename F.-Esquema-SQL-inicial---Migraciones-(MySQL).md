@@ -41,25 +41,46 @@ CREATE TABLE vehiculos (
 ### TABLA: solicitudes
 CREATE TABLE solicitudes (
     id INT AUTO_INCREMENT PRIMARY KEY,
+
     cliente_id INT NULL,
     vehiculo_id INT NOT NULL,
     empleado_id INT NULL,
+
     direccion_recogida VARCHAR(255) NOT NULL,
     latitud DECIMAL(10,7) NULL,
     longitud DECIMAL(10,7) NULL,
-    estado_servicio ENUM(
-        'pendiente', 'asignado', 'en_recogida', 'en_itv', 'retornando', 'finalizado'
-    ) DEFAULT 'pendiente',
-    resolucion_itv ENUM('pendiente', 'favorable', 'desfavorable') DEFAULT 'pendiente',
+
+    estado_id INT NOT NULL,
+    resolucion_id INT NOT NULL,
+
     fecha_programada DATETIME NULL,
     hora_recogida DATETIME NULL,
     hora_itv DATETIME NULL,
     hora_entrega DATETIME NULL,
+
     precio DECIMAL(10,2) NULL,
     notas TEXT NULL,
+
     FOREIGN KEY (cliente_id) REFERENCES usuarios(id) ON DELETE SET NULL,
     FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE CASCADE,
-    FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL
+    FOREIGN KEY (empleado_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+    FOREIGN KEY (estado_servicio_id) REFERENCES estados_servicio(id),
+    FOREIGN KEY (resolucion_itv_id) REFERENCES resoluciones_itv(id)
+);
+
+### TABLA: estados
+CREATE TABLE estados (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(30) NOT NULL UNIQUE,
+    nombre VARCHAR(50) NOT NULL,   (pendiente,asignado,en_recogida,en_itv,retornando,finalizado)
+    orden INT NOT NULL
+);
+
+### TABLA: resoluciones_itv
+CREATE TABLE resoluciones_itv (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(30) NOT NULL UNIQUE,
+    nombre VARCHAR(50) NOT NULL   (pendiente,favorable,desfavorable)
 );
 
 ### TABLA: registros_itv
