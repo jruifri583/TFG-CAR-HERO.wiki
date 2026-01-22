@@ -17,7 +17,7 @@ pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
    <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/ce9f256c-4d17-409a-9881-9affbf2aebd9" />
 
-erDiagram
+
     %% --- Tablas Maestras y de Estado ---
     roles {
         INT id PK
