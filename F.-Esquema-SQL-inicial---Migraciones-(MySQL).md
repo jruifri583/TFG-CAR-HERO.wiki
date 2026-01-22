@@ -1,4 +1,12 @@
 
+CREATE TABLE roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL
+);
+
+
+
+
 ### TABLA: roles
 CREATE TABLE roles (
     id INT AUTO_INCREMENT PRIMARY KEY,
