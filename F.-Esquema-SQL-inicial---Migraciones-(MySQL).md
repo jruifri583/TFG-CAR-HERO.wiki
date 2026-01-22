@@ -1,15 +1,3 @@
-<html><head></head><body>
-Campo | Tipo | Restricciones
--- | -- | --
-id | INT | PK, AUTO_INCREMENT
-nombre | VARCHAR(50) | UNIQUE, NOT NULL
-
-</body></html>
-
-CREATE TABLE roles (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(50) UNIQUE NOT NULL
-);
 
 ### TABLA: roles
 CREATE TABLE roles (
