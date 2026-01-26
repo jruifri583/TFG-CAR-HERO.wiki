@@ -25,6 +25,7 @@ resoluciones: tabla que contiene los veredictos que dan en la estación de la IT
 
    <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/ce9f256c-4d17-409a-9881-9affbf2aebd9" />
 
+<img width="1312" height="816" alt="ER" src="https://github.com/user-attachments/assets/6c8da234-5629-48dc-bbda-ee7dd1a354c6" />
 
 
 
