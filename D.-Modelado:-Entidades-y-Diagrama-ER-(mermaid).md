@@ -1,10 +1,10 @@
 ### Explicación textual
 
-roles: define los tipos de usuario (administrador, cliente, empleado).
+roles: define los tipos de usuario (administrador, cliente, empleado). Vinculado a la tabla usuarios
 
 usuarios: tabla principal con todos los usuarios; referencia a roles.
-
-vehículos: vehículos registrados por usuarios (clientes y administradores).
+vinculado
+vehículos: vehículos registrados por usuarios (clientes y administradores). Vinculados a la tabla usuarios
 
 solicitudes: solicitudes de recogida, con referencia al cliente y al empleado asignado, al estado de la solicitud, la resolución de la ITV , la forma de pago y el estado de este.
 
@@ -14,9 +14,11 @@ registros_itv: registro de ITV vinculado a cada solicitud.
 
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
-metodos_pago: tabla que gestiona la forma de pago del servicio(efectivo,tarjeta,transferencia)
+estados_pago: gestiona si el pago esta pagado o no. vinculado a la tabla pagos
 
-resoluciones: tabla que contiene los veredictos que dan en la estación de la ITV (favorable,desfavorable)
+metodos_pago: tabla que gestiona la forma de pago del servicio(efectivo,tarjeta,transferencia). Vinculado a la tabla pagos
+
+resoluciones: tabla que contiene los veredictos que dan en la estación de la ITV (favorable,desfavorable). Vinculado a la tabla solicitudes y registros_itv
 
 ### Diagrama ER
 
