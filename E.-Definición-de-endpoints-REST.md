@@ -38,11 +38,11 @@ Método | Endpoint | Descripción
 POST | /api/pagos | Registrar pago
 GET | /api/pagos/{id} | Consultar pago
 
-Registros ITV
+Historial
 Método | Endpoint | Descripción
 -- | -- | --
-POST | /api/registros-itv | Registrar resultado ITV
-GET | /api/registros-itv/{id} | Consultar resultado
+GET | /api/historial | Listar historial
+GET | /api/historial/{id} | Ver historico
 
 
 
