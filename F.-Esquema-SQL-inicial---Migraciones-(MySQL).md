@@ -71,20 +71,20 @@ CREATE TABLE estados (
     orden INT NOT NULL
 );
 
-### TABLA: resoluciones_itv
+### TABLA: resoluciones
 CREATE TABLE resoluciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(30) NOT NULL UNIQUE,
     nombre VARCHAR(50) NOT NULL   (pendiente,favorable,desfavorable)
 );
 
-### TABLA: registros_itv
-CREATE TABLE registros_itv (
+### TABLA: historiales
+CREATE TABLE historiales (
     id INT AUTO_INCREMENT PRIMARY KEY,
     solicitud_id INT NOT NULL,
     fecha_itv DATE NOT NULL,
     resolucion_id INT NOT NULL,
-    observaciones TEXT NULL,
+    notas TEXT NULL,
     FOREIGN KEY (solicitud_id) REFERENCES solicitudes(id) ON DELETE CASCADE,
     FOREIGN KEY (resolucion_id) REFERENCES resoluciones(id)
 );
