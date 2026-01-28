@@ -10,7 +10,7 @@ solicitudes: solicitudes de recogida, con referencia al cliente y al empleado as
 
 estado: tabla que contiene los estados de la solicitud (pendiente,en_recogida,en_itv,retornando)
 
-registros_itv: registro de ITV vinculado a cada solicitud.
+historial: historico de solicitudes vinculado a cada solicitud.
 
 pagos: tabla que gestiona los pagos vinculada a las solicitudes.
 
@@ -18,7 +18,7 @@ estados_pago: gestiona si el pago esta pagado o no. vinculado a la tabla pagos
 
 metodos_pago: tabla que gestiona la forma de pago del servicio(efectivo,tarjeta,transferencia). Vinculado a la tabla pagos
 
-resoluciones: tabla que contiene los veredictos que dan en la estación de la ITV (favorable,desfavorable). Vinculado a la tabla solicitudes y registros_itv
+resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de la ITV (favorable,desfavorable). Vinculado a la tabla solicitudes y historial
 
 ### Diagrama ER
 
