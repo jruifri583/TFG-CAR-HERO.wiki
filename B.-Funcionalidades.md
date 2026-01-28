@@ -5,7 +5,7 @@
 - Listado y filtros de solicitudes (por estado, fecha, cliente, empleado).
 - Asignación de empleados por Admin (sugerencia por proximidad).
 - Seguimiento del estado: Pendiente -> Asignado -> En recogida -> En ITV -> Retornando -> Finalizado.
-- Gestión CRUD para: usuarios, clientes, empleados, solicitudes, vehículos, historial ITV.
+- Gestión CRUD para: usuarios, clientes, empleados, solicitudes, vehículos, historial.
 - Notificaciones (email / push) sobre estado.
 - Paginación y filtros en listados.
 
@@ -27,7 +27,7 @@
 - Listado solicitudes (filtrable/paginado), historial vehículos por cliente, reportes.
 
 ### CRUD
-- Usuarios, Clientes, Empleados, Vehículos, Solicitudes, ITVRecords.
+- Usuarios, Vehículos, Solicitudes, Historial.
 
 ### Vistas estáticas
 - /, /contacto, /legal, /privacidad
@@ -81,7 +81,7 @@
 
     Gestión talleres (CRUD)
 
-    Lista de solicitudes (dinámica) con filtros (estado, fecha, taller, vehículo, asignado)
+    Lista de solicitudes (dinámica) con filtros (estado, fecha, vehículo, asignado)
 
     Vista de detalle de solicitud (dinámica) con historial de cambios
 
