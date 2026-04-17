@@ -13,7 +13,8 @@ Repositorio: github.com/tu-usuario/car-hero
 
 Fecha: 2025-12-10
 
-## Título: Car-Hero — Plataforma de gestión de recogida y transporte de vehículos para ITV
+## Título
+Car-Hero — Plataforma de Gestión de recogida de vehículos para ITV
 
 ## Temática
 Aplicación web integral para la gestión completa y trazabilidad en el servicio de recogida, traslado y devolución de vehículos de clientes para realizar la inspección técnica (ITV).
