@@ -21,10 +21,20 @@
   - Acciones: Actualizar estado, ver ruta/ubicación.
 
 ### Vistas estáticas
-- Home, Contacto, Términos y condiciones, Política de privacidad, Sobre Car-Hero.
+- Landing Page / Contacto (`Contacto.tsx`), Pantallas de Autenticación (`Login.tsx`, `Register.tsx` incluyendo integración con Google OAuth).
 
 ### Vistas dinámicas (ejemplos)
-- Listado solicitudes (filtrable/paginado), historial vehículos por cliente, reportes.
+- **Dashboard/Panel de control (`Dashboard.tsx`)**: Estadísticas interactivas y contadores filtrados por rol.
+  - **Página de Perfil (`Perfil.tsx`)**: Configuración de usuario e imagen de perfil.
+  - **Detalle de la Solicitud (`SolicitudDetail.tsx`)**: Estado de seguimiento con interacciones para avanzar el flujo, cancelar servicio o registrar pagos.
+  - **Detalle de Vehículo (`VehiculoDetail.tsx`)**: Historial relacionado al vehículo.
+- **Vistas CRUD de Mantenimiento (Tablas Dinámicas)**:
+  - `Usuarios` (`Users.tsx`): Altas, bajas, modificaciones, y gestión de roles.
+  - `Vehículos` (`Vehiculos.tsx`): Gestión del garaje del cliente.
+  - `Solicitudes` (`Solicitudes.tsx`): Central de reservas.
+  - `Pagos` (`Pagos.tsx`): Historial transaccional.
+  - `Historial` (`Historial.tsx`): Bitácora de auditoría de los cambios de estado.
+  - `Mensajes` (`Mensajes.tsx`): Formulario público de correo.
 
 ### CRUD
 - Usuarios, Vehículos, Solicitudes, Historial.
