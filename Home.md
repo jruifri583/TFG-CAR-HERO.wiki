@@ -15,7 +15,8 @@ Fecha: 2025-12-10
 
 ## Título: Car-Hero — Plataforma de gestión de recogida y transporte de vehículos para ITV
 
-**Temática**: Aplicación web integral para la gestión completa y trazabilidad en el servicio de recogida, traslado y devolución de vehículos de clientes para realizar la inspección técnica (ITV).
+## Temática
+Aplicación web integral para la gestión completa y trazabilidad en el servicio de recogida, traslado y devolución de vehículos de clientes para realizar la inspección técnica (ITV).
 
 ## Prototipado
 https://www.figma.com/design/DpgOvKCTrwQrMZQn446Nm3/CAR-HERO?node-id=0-1&p=f&t=3Xmj1IkrET5Go9OB-0
