@@ -39,15 +39,6 @@
 ### CRUD
 - Usuarios, Vehículos, Solicitudes, Historial.
 
-### Vistas estáticas
-- /, /contacto, /legal, /privacidad
-
-### Vistas dinámicas
-- /solicitudes -> listado con filtros (estado, fecha, cliente, empleado), paginado.
-- /solicitudes/{id} -> detalle + timeline de estados
-- /empleados -> listado (solo Admin)
-- /clientes/{id}/vehiculos -> historial del cliente
-
 ### Usuario particular / taller
 
     Pantalla Inicio (estática/dinámica: resumen solicitudes recientes)
@@ -79,8 +70,6 @@
 
     Estado de la tarea (acciones CRUD en la asignación: aceptar/rechazar/iniciar/terminar/registrar incidentes)
 
-    Registro de fotos y firmas al recoger/entregar (uploads -> almacenamiento)
-
 ### Administrador (panel web)
 
     Dashboard (dinámica — KPIs: solicitudes pendientes, empleados activos, tiempos medios)
@@ -96,7 +85,5 @@
     Vista de detalle de solicitud (dinámica) con historial de cambios
 
     Asignación manual/automática a empleados (dinámica)
-
-    Logs / Auditoría (dinámica)
 
     Configuración de tarifas y franjas horarias (CRUD)
