@@ -1,3 +1,6 @@
+### Descripción
+**CAR-HERO** nace para digitalizar y optimizar la operativa de flotas o talleres que ofrecen el servicio de traslado de vehículos para superar la ITV. El sistema coordina las peticiones de los clientes, asigna empleados como conductores, realiza el control de estado y ubicaciones, y gestiona los pagos, ofreciendo una experiencia centralizada, transparente y eficiente.
+
 ### Objetivos
 - Automatizar la gestión de recogidas de vehículos solicitadas por clientes.
 - Facilitar la asignación automática/manual de empleados según proximidad/ubicación.
