@@ -5,7 +5,7 @@
 | **Sprint 1** | 12/12/2025 – 26/12/2025 | Definición del proyecto · Análisis del problema · Definición de objetivos generales y específicos · Identificación de usuarios (Cliente, Administrador, Empleado) |
 | **Sprint 2** | 27/12/2025 – 10/01/2026 | Creación del anteproyecto · Análisis y elección del stack tecnológico · Definición de requisitos funcionales y no funcionales · Finalización del anteproyecto |
 
-> El principal reto fue delimitar correctamente el alcance de cada rol (especialmente empleado vs. administrador) y evaluar el stack tecnológico, valorando alternativas como **Next.js** o **Symfony** antes de decantarse por **React + Vite** y **Laravel**.
+> El principal reto fue delimitar correctamente el alcance de cada rol (especialmente empleado vs. administrador) y evaluar el stack tecnológico, **React + Vite** y **Laravel**.
 
 ---
 
