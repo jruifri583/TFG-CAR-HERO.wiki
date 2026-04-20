@@ -26,6 +26,24 @@ resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de
    
 <img width="1536" height="1024" alt="ER" src="https://github.com/user-attachments/assets/eef0aa71-b505-4429-80af-a4211f869451" />
 
+%% --- Relaciones ---
+    ROLES ||--o{ USERS : "define permisos de"
+    USERS ||--o{ VEHICULOS : "es propietario de"
+    
+    USERS ||--o{ SOLICITUDES : "cliente solicita"
+    USERS ||--o{ SOLICITUDES : "empleado gestiona"
+    VEHICULOS ||--o{ SOLICITUDES : "es objeto de"
+    
+    ESTADOS ||--o{ SOLICITUDES : "estado actual de"
+    RESOLUCIONES ||--o{ SOLICITUDES : "resultado global de"
+    
+    SOLICITUDES ||--|| HISTORIALES : "genera detalle técnico (1:1)"
+    RESOLUCIONES ||--o{ HISTORIALES : "resultado técnico en"
+    
+    SOLICITUDES ||--|| PAGOS : "genera cobro (1:1)"
+    METODOS_PAGO ||--o{ PAGOS : "utilizado en"
+    ESTADOS_PAGO ||--o{ PAGOS : "situación del"
+
 
 
 
