@@ -23,8 +23,7 @@ resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de
 ### Diagrama ER
 
 
-   
-![Diagrama ER](https://raw.githubusercontent.com/TU_USUARIO/TFG-CAR-HERO/main/er_diagram_carhero.png)
+   ![Diagrama ER](https://raw.githubusercontent.com/TU_USUARIO/TFG-CAR-HERO/main/er_diagram_carhero.png)
 
 %% --- Relaciones ---
     ROLES ||--o{ USERS : "define permisos de"
