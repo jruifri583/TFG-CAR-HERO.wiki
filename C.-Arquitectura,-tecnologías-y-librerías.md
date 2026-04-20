@@ -1,90 +1,159 @@
-### Arquitectura general
-El sistema se basa en una arquitectura desacoplada SPA + API REST, separando claramente la lógica de presentación, negocio y persistencia de datos.
-### Frontend (SPA) ↔ REST API (Laravel) ↔ MySQL
+## C. Arquitectura / Tecnología
 
-- Frontend (SPA): gestiona la interfaz de usuario y la interacción con el sistema.
+El sistema emplea un stack moderno separado en cliente, servidor y contenedores, posibilitando despliegues ágiles y una separación de responsabilidades clara.
 
-- Backend (API REST): expone endpoints para la gestión de usuarios, solicitudes de revisión, asignaciones y estados del vehículo.
+### C.1 Diagrama de Arquitectura
 
-- Base de datos: almacena de forma persistente la información del sistema.
+```mermaid
+graph TB
+    subgraph Cliente ["🖥️ Frontend — Puerto 5173"]
+        REACT["React 18 + TypeScript"]
+        VITE["Vite 7"]
+        TW["Tailwind CSS 4"]
+        SHADCN["shadcn/ui + Radix UI"]
+        RHF["React Hook Form + Zod"]
+        AXIOS["Axios (Interceptor Bearer)"]
+        RRD["React Router DOM"]
+        RECHARTS["Recharts"]
+    end
 
-Esta arquitectura permite:
+    subgraph Servidor ["⚙️ Backend — Puerto 8000"]
+        LARAVEL["Laravel 12 (PHP 8.2)"]
+        SANCTUM["Laravel Sanctum 4"]
+        ELOQUENT["Eloquent ORM"]
+        POLICIES["Policies + Middleware"]
+        RESEND["Resend (Email API)"]
+        QUEUES["Laravel Queues"]
+    end
 
-Escalabilidad del sistema
+    subgraph Datos ["🗄️ Base de Datos — Puerto 3306"]
+        MYSQL["MySQL 8.0"]
+    end
 
-Mantenimiento independiente de frontend y backend
+    subgraph Admin ["🔧 Administración — Puerto 8081"]
+        PMA["phpMyAdmin"]
+    end
 
-Posible ampliación futura a aplicaciones móviles
+    REACT --> AXIOS
+    AXIOS -->|"REST API + Bearer Token"| LARAVEL
+    LARAVEL --> SANCTUM
+    LARAVEL --> ELOQUENT
+    ELOQUENT --> MYSQL
+    PMA --> MYSQL
+    LARAVEL --> RESEND
+```
 
+### C.2 Stack Tecnológico
 
-### Autenticación y seguridad
+#### Frontend
 
-- La autenticación se realiza mediante JWT (JSON Web Tokens) gestionados por la API.
+| Tecnología | Versión | Propósito |
+|---|---|---|
+| **React** | 18.3 | Librería UI declarativa basada en componentes |
+| **TypeScript** | 5.9 | Tipado estático fuerte sobre JavaScript |
+| **Vite** | 7.2 | Bundler y servidor de desarrollo ultrarrápido con HMR |
+| **Tailwind CSS** | 4.1 | Framework CSS utility-first para estilización |
+| **shadcn/ui** + **Radix UI** | Latest | Componentes accesibles y altamente personalizables |
+| **Lucide React** | 0.562 | Librería de iconografía SVG |
+| **React Router DOM** | 7.12 | Enrutamiento declarativo con rutas anidadas y protegidas |
+| **React Hook Form** | 7.71 | Gestión de formularios con mínimas renderizaciones |
+| **Zod** | 4.3 | Validación de esquemas TypeScript-first |
+| **Recharts** | 3.8 | Gráficos interactivos y compositivos (dashboard) |
+| **Axios** | 1.13 | Cliente HTTP con interceptores para el Bearer Token |
+| **Sonner** | 2.0 | Sistema de notificaciones toast |
+| **date-fns** | 4.1 | Utilidades de formateo de fechas |
+| **@react-oauth/google** | 0.13 | Integración OAuth 2.0 con Google |
+| **@marsidev/react-turnstile** | 1.5 | Widget de Cloudflare Turnstile (CAPTCHA anti-spam) |
 
-- El backend emite un token tras un inicio de sesión válido.
+#### Backend
 
-- El token se almacena de forma segura en el cliente (cookies httpOnly o secure storage)
+| Tecnología | Versión | Propósito |
+|---|---|---|
+| **Laravel** | 12.x | Framework PHP MVC para API RESTful |
+| **PHP** | 8.2 | Lenguaje de servidor con enums y typed properties |
+| **Laravel Sanctum** | 4.3 | Autenticación ligera basada en tokens de acceso personal |
+| **Eloquent ORM** | Incluido | Mapeo objeto-relacional con relaciones, scopes y eventos |
+| **Resend** | 1.3 | API de envío de emails transaccionales |
+| **Laravel Queues** | Incluido | Procesamiento asíncrono de tareas en segundo plano |
+| **Google API Client** | 2.15 | Verificación de tokens de Google OAuth en servidor |
+| **Laravel Socialite** | 5.24 | Abstracción de autenticación social |
 
-Cada petición protegida incluye el token para la validación del usuario
+#### Infraestructura
 
-Este enfoque elimina el uso de sesiones tradicionales y facilita el control de acceso por roles:
+| Tecnología | Propósito |
+|---|---|
+| **Docker** | Contenedorización de cada servicio |
+| **Docker Compose** | Orquestación multi-contenedor |
+| **MySQL 8.0** | Motor de base de datos relacional |
+| **phpMyAdmin** | Interfaz web de administración de la BD |
 
-Cliente
+### C.3 Autenticación y Seguridad
 
-Administrador
+El sistema implementa un modelo de seguridad multi-capa que protege tanto el acceso a la API como la navegación en el frontend.
 
-Empleado
+#### Flujo de Autenticación
 
-### Despliegue y entorno
+```mermaid
+sequenceDiagram
+    participant C as Cliente (React)
+    participant A as API (Laravel)
+    participant S as Sanctum
+    participant DB as MySQL
 
-El proyecto utiliza Docker Compose para definir y ejecutar el entorno de desarrollo local, garantizando consistencia entre los distintos servicios y facilitando la puesta en marcha del sistema. Cada servicio cuenta con su Dockerfile independiente para la construcción de contenedores.
+    C->>A: POST /api/login {email, password}
+    A->>DB: Verificar credenciales (Hash::check)
+    DB-->>A: Usuario válido
+    A->>S: Crear Personal Access Token
+    S-->>A: plainTextToken
+    A-->>C: {user, token}
+    C->>C: Almacenar token en localStorage
 
-El entorno contenerizado está compuesto por los siguientes servicios:
-- Backend: API REST desarrollada con Laravel
+    Note over C,A: Peticiones posteriores
 
-- Frontend: aplicación SPA desarrollada con React utilizando Vite
+    C->>A: GET /api/solicitudes (Authorization: Bearer {token})
+    A->>S: Verificar token (auth:sanctum)
+    S->>DB: Buscar en personal_access_tokens
+    DB-->>S: Token válido + user_id
+    S-->>A: Usuario autenticado
+    A->>A: Evaluar Policy/Middleware
+    A-->>C: Respuesta JSON
+```
 
-- Base de datos: MySQL
+#### Capas de seguridad
 
-### Stack tecnológico
-- Frontend: se desarrolla como una SPA utilizando React junto con Vite como herramienta de desarrollo y build.
-  - Estilos: TailwindCSS
-  - Gestión de datos remotos: React Query
-  - Enrutado: react-router-DOM
+| Capa | Mecanismo | Implementación |
+|---|---|---|
+| **Autenticación** | Tokens de acceso personal | **Laravel Sanctum** con expiración a **720 min (12h)** configurada en `config/sanctum.php` |
+| **Política de Contraseñas** | Validación de robustez | Enmascaramiento de complejidad (mín. 8 caracteres, mayúsculas, minúsculas, números y símbolos) tanto en **Zod (Frontend)** como en **Laravel Rules (Backend)** |
+| **Autorización de rutas API** | Middleware de rol | `RolAdminMiddleware` verifica el slug del rol del usuario antes de pasar la petición al controlador |
+| **Autorización de recursos** | Policies | `SolicitudPolicy`, `VehiculoPolicy`, `PagoPolicy`, `UserPolicy`, `HistorialPolicy` con método `before()` que concede acceso total al administrador |
+| **Protección de vistas** | Route Guards | Componente `ProtectedRoute` en React que verifica rol en el contexto de autenticación y redirige a `/login` o `/dashboard` según corresponda |
+| **Validación de datos** | Form Requests | `StoreSolicitudRequest`, `StoreUserRequest`, `StoreVehiculoRequest`, etc. con reglas de validación estrictas en el servidor |
+| **Protección CORS** | Configuración explícita | `config/cors.php` limita los orígenes permitidos a `FRONTEND_URL` con `supports_credentials: true` |
+| **Anti-spam** | Cloudflare Turnstile | Verificación server-side del token CAPTCHA en el endpoint público de contacto con **detección inteligente de configuración** (desactivado automáticamente si no hay claves reales para facilitar el desarrollo) |
+| **Cifrado** | SSL / TLS | Certificados gratuitos de **Let's Encrypt** gestionados y renovados automáticamente mediante **Certbot** en el entorno de producción |
+| **OAuth externo** | Google API Client | Verificación del `id_token` de Google directamente contra los servidores de Google en el backend |
+| **Ocultación de datos** | Hidden attributes | El campo `password` se excluye automáticamente de toda serialización JSON del modelo `User` |
+| **Interceptor HTTP** | Axios interceptor | Inyección automática del `Bearer Token` en cada petición saliente del frontend |
 
-Esta combinación permite una experiencia de usuario fluida y una base de código mantenible.
+#### Expiración del Token
 
-- Backend: se implementa como una API REST utilizando Laravel (versión 10+) sobre PHP 8.1 o superior.
-  - Auth: JWT (tymon/jwt-auth)
-  - ORM: Eloquent
-  - Tests: PHPUnit 
+Se ha configurado deliberadamente la caducidad del token a **720 minutos (12 horas)** en `config/sanctum.php`. Esta decisión técnica protege el sistema ante posibles extravíos de dispositivos del personal, pero mantiene la usabilidad al no requerir re-autenticación durante un turno laboral completo.
 
-Laravel proporciona una estructura robusta, segura y ampliamente utilizada en entornos profesionales.
+#### Matriz de Permisos por Rol
 
-- Base de datos: Se utiliza MySQL 8 como sistema gestor de base de datos relacional.
-  - Modelo relacional claro.
-  - Integración directa con Eloquent.
-  - Alta compatibilidad en entornos cloud.
-
-La arquitectura del sistema permite desacoplar completamente la interfaz de usuario de la lógica de negocio, facilitando el mantenimiento y futuras ampliaciones del sistema.
-
-<img width="258" height="327" alt="image" src="https://github.com/user-attachments/assets/b53e081a-50ba-46f8-aade-7c86a75d63c1" />
-
-### Librerias y herramientas
-- Gestión de estado: Zustand. Utilizado para gestionar el estado global de la aplicación (usuario autenticado, rol, sesión), ofreciendo una solución ligera y sencilla.
-
-- Fetching de datos: Reat Query + Axios. Permite gestionar peticiones HTTP, cacheo, reintentos automáticos y estados de carga y error.
-
-- UI Componentes: ShadCN + Tailwind. Proporciona componentes accesibles y altamente personalizables, manteniendo control total sobre el diseño.
-
-- Conditional styling: CLSX. Facilita la asignación dinámica de clases CSS en función del estado del componente.
-
-- Formularios
-  - Lectura de inputs: Controlled forms con useState. Permiten un control explícito del estado de los formularios.
-  - Validaciones: Zod. Utilizado para la validación de datos en el cliente.
-  - Errores: useState + zod. Manejo de errores de validación mediante estado local y esquemas de validación.
-
-- Búsquedas y filtros: useSearchParams. Ideal para filtrar por estados (pendiente / asignado / finalizado...), historial de revisiones y URLs compartibles.
+| Recurso | Cliente | Empleado | Administrador |
+|---|:---:|:---:|:---:|
+| Ver Dashboard | ✅ (filtrado) | ✅ (filtrado) | ✅ (global) |
+| Gestionar Usuarios | ❌ | ❌ | ✅ |
+| Ver/Crear Vehículos | ✅ (propios) | ❌ | ✅ (todos) |
+| Crear Solicitudes | ✅ | ❌ | ✅ |
+| Ver Solicitudes | ✅ (propias) | ✅ (asignadas) | ✅ (todas) |
+| Avanzar Estado Solicitud | ❌ | ✅ (asignadas) | ✅ |
+| Cancelar Solicitud | ✅ (propias, no expiradas) | ❌ | ✅ |
+| Gestionar Pagos | ❌ | ✅ | ✅ |
+| Ver Historial | ✅ (propio) | ✅ (asignado) | ✅ (global) |
+| Gestionar Mensajes | ❌ | ❌ | ✅ |
 
 
 
