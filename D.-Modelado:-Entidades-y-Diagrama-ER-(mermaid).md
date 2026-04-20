@@ -30,20 +30,4 @@ resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de
 
 
 
-    %% --- Relaciones ---
-    roles ||--o{ usuarios : "define permisos de"
-    usuarios ||--o{ vehiculos : "es propietario de"
     
-    usuarios ||--o{ solicitudes : "cliente solicita"
-    usuarios ||--o| solicitudes : "empleado gestiona"
-    vehiculos ||--o{ solicitudes : "es objeto de"
-    
-    estados ||--o{ solicitudes : "estado actual de"
-    resoluciones ||--o{ solicitudes : "resultado global de"
-    
-    solicitudes ||--|{ registros_itv : "genera detalle técnico"
-    resoluciones ||--o{ registros_itv : "resultado técnico en"
-    
-    solicitudes ||--o{ pagos : "genera cobro"
-    metodos_pago ||--o{ pagos : "utilizado en"
-    estados_pago ||--o{ pagos : "situación del"
