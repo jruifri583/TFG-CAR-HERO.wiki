@@ -24,8 +24,8 @@ resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de
 
 
    
-<img width="1536" height="1024" alt="ER" src="https://github.com/user-attachments/assets/eef0aa71-b505-4429-80af-a4211f869451" />
-C:\Users\david\Documents\TFG-CAR-HERO\er_diagram_carhero.png
+![Diagrama ER](https://raw.githubusercontent.com/TU_USUARIO/TFG-CAR-HERO/main/er_diagram_carhero.png)
+
 %% --- Relaciones ---
     ROLES ||--o{ USERS : "define permisos de"
     USERS ||--o{ VEHICULOS : "es propietario de"
