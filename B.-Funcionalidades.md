@@ -1,89 +1,31 @@
-### Funcionalidades principales
-- Registro / Login con validación.
-- Roles: Admin, Cliente, Empleado, Usuario.
-- Creación de solicitudes de recogida por Cliente (dirección GPS/geo).
-- Listado y filtros de solicitudes (por estado, fecha, cliente, empleado).
-- Asignación de empleados por Admin (sugerencia por proximidad).
-- Seguimiento del estado: Pendiente -> Asignado -> En recogida -> En ITV -> Retornando -> Finalizado.
-- Gestión CRUD para: usuarios, clientes, empleados, solicitudes, vehículos, historial.
-- Notificaciones (email / push) sobre estado.
-- Paginación y filtros en listados.
+## 4. Funcionalidades
 
-### Mapeo de roles y vistas
-- **Admin**
-  - Vistas: Dashboard, Gestión usuarios, Gestión vehículos, Solicitudes (todo), Asignar empleados, Reportes.
-  - Acciones: CRUD en casi todas las entidades, asignación, gestión de roles.
-- **Cliente**
-  - Vistas: Crear solicitud de recogida, Mis solicitudes, Historial de vehículos, Perfil.
-  - Acciones: Crear/editar solicitud antes de asignación, ver estado, valorar servicio.
-- **Empleado**
-  - Vistas: Mis asignaciones, Detalle de tarea (dirección, cliente, vehículo), Marcar estado (recogido, en ITV, devuelto).
-  - Acciones: Actualizar estado, ver ruta/ubicación.
+La plataforma cubre todos los requisitos del ciclo de vida del servicio basándose en un sistema de **Roles (Cliente, Empleado, Administrador)**.
 
-### Vistas estáticas
-- Landing Page / Contacto (`Contacto.tsx`), Pantallas de Autenticación (`Login.tsx`, `Register.tsx` incluyendo integración con Google OAuth).
+### 4.1 Vistas Estáticas (Públicas)
 
-### Vistas dinámicas (ejemplos)
-- Dashboard/Panel de control (`Dashboard.tsx`): Estadísticas interactivas y contadores filtrados por rol.
-- Página de Perfil (`Perfil.tsx`): Configuración de usuario e imagen de perfil.
-- Detalle de la Solicitud (`SolicitudDetail.tsx`): Estado de seguimiento con interacciones para avanzar el flujo, cancelar servicio o registrar pagos.
-- Detalle de Vehículo (`VehiculoDetail.tsx`): Historial relacionado al vehículo.
-- Vistas CRUD de Mantenimiento (Tablas Dinámicas):
-- `Usuarios` (`Users.tsx`): Altas, bajas, modificaciones, y gestión de roles.
-- `Vehículos` (`Vehiculos.tsx`): Gestión del garaje del cliente.
-- `Solicitudes` (`Solicitudes.tsx`): Central de reservas.
-- `Pagos` (`Pagos.tsx`): Historial transaccional.
-- `Historial` (`Historial.tsx`): Bitácora de auditoría de los cambios de estado.
-- `Mensajes` (`Mensajes.tsx`): Formulario público de correo.
+| Pantalla | Fichero | Descripción |
+|---|---|---|
+| Landing / Contacto | `Contacto.tsx` | Formulario público de contacto con protección anti-spam **Cloudflare Turnstile**. Envía el mensaje por email vía **Resend** y lo persiste en base de datos. |
+| Login | `Login.tsx` | Inicio de sesión con email/contraseña o **Google OAuth 2.0** |
+| Registro | `Register.tsx` | Auto-registro de nuevos clientes con validación de campos |
 
-### CRUD
-- Usuarios, Vehículos, Solicitudes, Historial.
+### 4.2 Vistas Dinámicas (Protegidas)
 
-### Usuario particular / taller
+| Pantalla | Fichero | Roles | Descripción |
+|---|---|---|---|
+| Dashboard | `Dashboard.tsx` | Todos | Panel de control con contadores interactivos, gráficos de solicitudes por estado y por mes (**Recharts**), alertas de ITV próximas y solicitudes recientes |
+| Perfil | `Perfil.tsx` | Todos | Configuración de datos personales (nombre, apellidos, NIF, teléfono, dirección, ciudad, código postal), cambio de contraseña y subida de imagen de perfil. Permite al cliente crear vehículos y solicitudes desde su propio perfil |
+| Detalle Solicitud | `SolicitudDetail.tsx` | Todos | Vista completa de una solicitud con: mapa de ubicación geolocalizada, tracker circular de progreso de estados, formularios de edición condicional por rol, acciones para avanzar el flujo, cancelar servicio, asignar empleado y registrar pagos |
+| Detalle Vehículo | `VehiculoDetail.tsx` | Admin, Cliente | Ficha técnica del vehículo con historial de ITVs asociadas |
 
-    Pantalla Inicio (estática/dinámica: resumen solicitudes recientes)
+### 4.3 Vistas CRUD de Mantenimiento (Tablas Dinámicas)
 
-    Registro / Login (estática)
-
-    Perfil (dinámica, CRUD parcialmente: editar perfil)
-
-    Crear solicitud de recogida (dinámica — form para datos vehículo, fotos, dirección, fecha/hora preferida)
-
-    Historial de solicitudes (dinámica — lista con estados)
-
-    Detalle de solicitud (dinámica — seguimiento, chat/observaciones, recibos)
-
-    Localización y seguimiento (dinámica — ver estado y posición del empleado en ruta)
-
-    Notificaciones (dinámica — push)
-
-
-### Empleado / Conductor
-
-    Login (dinámica)
-
-    Lista de asignaciones (dinámica)
-
-    Detalle de asignación (dinámica — información del vehículo, dirección, instrucciones)
-
-    Mapa / Navegación a la ubicación (dinámica — integra Google Maps / Mapbox)
-
-    Estado de la tarea (acciones CRUD en la asignación: aceptar/rechazar/iniciar/terminar/registrar incidentes)
-
-### Administrador (panel web)
-
-    Dashboard (dinámica — KPIs: solicitudes pendientes, empleados activos, tiempos medios)
-
-    Gestión usuarios/roles (CRUD)
-
-    Gestión empleados (CRUD)
-
-    Gestión talleres (CRUD)
-
-    Lista de solicitudes (dinámica) con filtros (estado, fecha, vehículo, asignado)
-
-    Vista de detalle de solicitud (dinámica) con historial de cambios
-
-    Asignación manual/automática a empleados (dinámica)
-
-    Configuración de tarifas y franjas horarias (CRUD)
+| Módulo | Fichero | Roles con acceso | Funcionalidades |
+|---|---|---|---|
+| Usuarios | `Users.tsx` + `NuevoUser.tsx` | Admin | Altas, bajas, modificaciones, asignación de roles, activación/desactivación y gestión de imagen |
+| Vehículos | `Vehiculos.tsx` + `NuevoVehiculo.tsx` | Admin, Cliente | Gestión del garaje: matrícula, VIN, marca, modelo, año, kilómetros, fecha última ITV e imagen |
+| Solicitudes | `Solicitudes.tsx` + `NuevaSolicitud.tsx` | Todos | Central de reservas con búsqueda, ordenación, paginación y filtros por estado |
+| Pagos | `Pagos.tsx` + `NuevoPago.tsx` | Admin | Historial transaccional: importe, método de pago (efectivo, tarjeta, transferencia) y estado de pago |
+| Historial | `Historial.tsx` | Todos | Bitácora de auditoría: fecha ITV, resolución (favorable/desfavorable) y notas |
+| Mensajes | `Mensajes.tsx` | Admin | Buzón de contacto con lectura, marcado como leído y respuesta directa al email del remitente |
