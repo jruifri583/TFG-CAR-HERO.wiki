@@ -1,8 +1,8 @@
-## C. Arquitectura / Tecnología
+## C.1 Arquitectura / Tecnología
 
 El sistema emplea un stack moderno separado en cliente, servidor y contenedores, posibilitando despliegues ágiles y una separación de responsabilidades clara.
 
-### C.1 Diagrama de Arquitectura
+### Diagrama de Arquitectura
 
 ```mermaid
 graph TB
