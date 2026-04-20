@@ -1,7 +1,6 @@
 
 ```sql
 -- TABLA: roles
--- Diferencia: añadido 'slug' usado en Policies y Middleware (antes solo 'nombre')
 CREATE TABLE roles (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     slug    VARCHAR(50) UNIQUE NOT NULL,   -- 'administrador', 'empleado', 'cliente'
@@ -9,8 +8,7 @@ CREATE TABLE roles (
     created_at TIMESTAMP, updated_at TIMESTAMP
 );
 
--- TABLA: users (antes 'usuarios')
--- Diferencias: añadidos 'ciudad' y 'codigo_postal' para geolocalización del cliente
+-- TABLA: users
 CREATE TABLE users (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     email         VARCHAR(150) UNIQUE NOT NULL,
@@ -30,7 +28,6 @@ CREATE TABLE users (
 );
 
 -- TABLA: vehiculos
--- Diferencias: 'user_id' (antes 'usuario_id'), 'año INT' (antes 'antiguedad YEAR')
 CREATE TABLE vehiculos (
     id               INT AUTO_INCREMENT PRIMARY KEY,
     user_id          INT NOT NULL,
@@ -47,7 +44,6 @@ CREATE TABLE vehiculos (
 );
 
 -- TABLA: estados
--- Diferencias: 'slug' en lugar de 'codigo'; el orden lo gestiona EstadoSlug::orden() en PHP
 -- Valores: pendiente · asignado · en_recogida · en_itv · retornando · finalizado · cancelado
 CREATE TABLE estados (
     id     INT AUTO_INCREMENT PRIMARY KEY,
@@ -57,7 +53,6 @@ CREATE TABLE estados (
 );
 
 -- TABLA: resoluciones
--- Diferencias: 'slug' en lugar de 'codigo'. Valores: pendiente · favorable · desfavorable
 CREATE TABLE resoluciones (
     id     INT AUTO_INCREMENT PRIMARY KEY,
     slug   VARCHAR(50) UNIQUE NOT NULL,
@@ -66,9 +61,6 @@ CREATE TABLE resoluciones (
 );
 
 -- TABLA: solicitudes
--- Diferencias: 'user_cliente_id'/'user_empleado_id' (antes 'cliente_id'/'empleado_id'),
---              'direccion' (antes 'direccion_recogida'), 'importe_cobro' (antes 'precio'),
---              'fecha_programada DATE' (antes DATETIME)
 CREATE TABLE solicitudes (
     id                INT AUTO_INCREMENT PRIMARY KEY,
     user_cliente_id   INT NULL,
@@ -94,7 +86,6 @@ CREATE TABLE solicitudes (
 );
 
 -- TABLA: metodos_pago
--- Diferencias: añadido 'slug'. Valores: efectivo · tarjeta · transferencia
 CREATE TABLE metodos_pago (
     id     INT AUTO_INCREMENT PRIMARY KEY,
     slug   VARCHAR(50) UNIQUE NOT NULL,
@@ -103,7 +94,6 @@ CREATE TABLE metodos_pago (
 );
 
 -- TABLA: estados_pago
--- Diferencias: añadido 'slug'. Valores: pendiente · pagado
 CREATE TABLE estados_pago (
     id     INT AUTO_INCREMENT PRIMARY KEY,
     slug   VARCHAR(50) UNIQUE NOT NULL,
@@ -136,7 +126,7 @@ CREATE TABLE historiales (
     FOREIGN KEY (resolucion_id) REFERENCES resoluciones(id)
 );
 
--- TABLA: mensajes_contacto (nueva — no existía en el anteproyecto)
+-- TABLA: mensajes_contacto
 CREATE TABLE mensajes_contacto (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     nombre        VARCHAR(150) NOT NULL,
