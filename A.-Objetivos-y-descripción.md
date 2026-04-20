@@ -1,12 +1,12 @@
 ### Descripción
 **CAR-HERO** nace para digitalizar y optimizar la operativa de flotas o talleres que ofrecen el servicio de traslado de vehículos para superar la ITV. El sistema coordina las peticiones de los clientes, asigna empleados como conductores, realiza el control de estado y ubicaciones, y gestiona los pagos, ofreciendo una experiencia centralizada, transparente y eficiente.
 
-### Objetivos
-- Automatizar la gestión de recogidas de vehículos solicitadas por clientes.
-- Facilitar la asignación automática/manual de empleados según proximidad/ubicación.
-- Registrar el flujo completo: solicitud, recogida, traslado a ITV, inspección, devolución.
-- Control de roles y accesos (Admin, Empleado, Cliente).
-- Interfaz responsive, accesible y validación robusta de formularios.
+### Objetivos principales
 
-### Alcance
-- MVP: registro/autenticación, alta de solicitudes de recogida, asignación por parte de Admin, seguimiento por empleado, registro de estado ITV y devolución.
+| Objetivo | Descripción |
+|---|---|
+| **Digitalización del flujo** | Sustituir la gestión manual de solicitudes por un sistema web trazable |
+| **Control de roles** | Diferenciar las capacidades de cada actor (Cliente, Empleado, Administrador) |
+| **Trazabilidad total** | Registrar cada cambio de estado, hora y resolución en un historial auditable |
+| **Gestión de pagos** | Vincular cada solicitud finalizada a un registro de pago verificable |
+| **Despliegue ágil** | Orquestar toda la infraestructura con un solo comando de Docker Compose |
