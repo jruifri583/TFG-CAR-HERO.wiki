@@ -1,8 +1,8 @@
-## 4. Funcionalidades
+## Funcionalidades
 
 La plataforma cubre todos los requisitos del ciclo de vida del servicio basándose en un sistema de **Roles (Cliente, Empleado, Administrador)**.
 
-### 4.1 Vistas Estáticas (Públicas)
+### B.1 Vistas Estáticas (Públicas)
 
 | Pantalla | Fichero | Descripción |
 |---|---|---|
@@ -10,7 +10,7 @@ La plataforma cubre todos los requisitos del ciclo de vida del servicio basándo
 | Login | `Login.tsx` | Inicio de sesión con email/contraseña o **Google OAuth 2.0** |
 | Registro | `Register.tsx` | Auto-registro de nuevos clientes con validación de campos |
 
-### 4.2 Vistas Dinámicas (Protegidas)
+### B.2 Vistas Dinámicas (Protegidas)
 
 | Pantalla | Fichero | Roles | Descripción |
 |---|---|---|---|
@@ -19,7 +19,7 @@ La plataforma cubre todos los requisitos del ciclo de vida del servicio basándo
 | Detalle Solicitud | `SolicitudDetail.tsx` | Todos | Vista completa de una solicitud con: mapa de ubicación geolocalizada, tracker circular de progreso de estados, formularios de edición condicional por rol, acciones para avanzar el flujo, cancelar servicio, asignar empleado y registrar pagos |
 | Detalle Vehículo | `VehiculoDetail.tsx` | Admin, Cliente | Ficha técnica del vehículo con historial de ITVs asociadas |
 
-### 4.3 Vistas CRUD de Mantenimiento (Tablas Dinámicas)
+### B.3 Vistas CRUD de Mantenimiento (Tablas Dinámicas)
 
 | Módulo | Fichero | Roles con acceso | Funcionalidades |
 |---|---|---|---|
