@@ -1,5 +1,13 @@
 - **WebSockets / Notificaciones Push**: Integrar herramientas como **Laravel Reverb** o **Pusher** para transmitir notificaciones y ubicaciones GPS en tiempo real sobre el viaje del vehículo directamente a la pantalla del cliente.
 - **Pasarela de Pago Bancaria**: Evolucionar la validación manual de pagos a una integración automatizada con pasarelas como **Stripe** o **Redsys** mediante webhooks.
-- **Soporte PWA y Modo Offline**: Transformar el frontend instalando *Service Workers* para que los empleados puedan seguir operando en zonas de mala cobertura y sincronizar asíncronamente al recuperar conexión.
-- **Emisión Automática de Facturas PDF**: Configurar **DomPDF** en el backend para generar documentos imprimibles y despacharlos en segundo plano al correo del cliente mediante Resend.
-- **Internacionalización (i18n)**: Implementar `react-i18next` para escalar el producto a distintos idiomas sin duplicar componentes.
+- **Firma Digital de Entrega/Recogida**: Implementar la captura de firmas en pantalla táctil para generar albaranes de entrega y devolución digitales con validez legal, asegurando la conformidad del cliente de forma digital.
+- **Inspección Visual con Multimedia**: Permitir a los empleados subir fotografías del estado del vehículo antes de iniciar el servicio para documentar posibles daños previos y evitar reclamaciones.
+- **Soporte PWA y Modo Offline**: Transformar el frontend instalando *Service Workers* para que los empleados puedan seguir operando en zonas de mala cobertura (párkings, sótanos) y sincronizar los datos al recuperar conexión.
+- **Emisión Automática de Facturas PDF**: Configurar **DomPDF** en el backend para generar documentos imprimibles y despacharlos en segundo plano al correo del cliente mediante Resend tras completar el pago.
+- **Chat Interno en Tiempo Real**: Sistema de mensajería directa entre el cliente y el empleado asignado para coordinar detalles técnicos o logísticos durante el servicio de recogida y entrega.
+- **Optimización de Rutas**: Integración con **Google Maps Routes API** para sugerir los trayectos más eficientes a los empleados y reducir los tiempos de desplazamiento en entornos urbanos.
+- **Módulo de Mantenimiento Adicional**: Permitir a los usuarios contratar servicios extra (revisión de niveles, cambio de aceite, presión de neumáticos) que el taller pueda realizar aprovechando que el vehículo está bajo su custodia.
+- **Gestión de Resoluciones Desfavorables**: Implementar un flujo de trabajo específico para resultados de ITV "Desfavorable", facilitando la gestión del traslado directo del vehículo a un taller colaborador para su subsanación y la posterior programación de una segunda inspección de forma automatizada.
+- **Sincronización con Calendarios**: Integración para exportar las fechas de las citas programadas a Google Calendar, Apple Calendar u Outlook de forma automática para clientes y personal.
+- **Seguridad Avanzada (2FA)**: Implementar autenticación de doble factor para roles críticos (Administrador y Empleado) mediante **Laravel Fortify** o códigos de acceso temporales (TOTP).
+- **Internacionalización (i18n)**: Implementar `react-i18next` para escalar el producto a distintos idiomas (Inglés, Alemán, etc.) sin duplicar componentes ni lógica de interfaz.
