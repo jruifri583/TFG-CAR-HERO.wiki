@@ -21,9 +21,8 @@ metodos_pago: tabla que gestiona la forma de pago del servicio(efectivo,tarjeta,
 resoluciones: tabla que contiene los veredictos obtenidos en las inspecciones de la ITV (favorable,desfavorable). Vinculado a la tabla solicitudes y historial
 
 ### Diagrama ER
+![Diagrama ER](https://raw.githubusercontent.com/jruifri583/TFG-CAR-HERO/main/er_diagram_carhero.png)
 
-
-   ![Diagrama ER](https://raw.githubusercontent.com/TU_USUARIO/TFG-CAR-HERO/main/er_diagram_carhero.png)
 
 %% --- Relaciones ---
     ROLES ||--o{ USERS : "define permisos de"
