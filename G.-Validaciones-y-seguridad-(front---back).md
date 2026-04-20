@@ -14,7 +14,7 @@
 
 | Mecanismo | Implementación real en el proyecto |
 |---|---|
-| **Autenticación por token** | **Laravel Sanctum** — Personal Access Tokens con expiración a **720 minutos (12h)** configurada en `config/sanctum.php`. No se usa JWT. |
+| **Autenticación por token** | **Laravel Sanctum** — Personal Access Tokens con expiración a **720 minutos (12h)** configurada en `config/sanctum.php`. |
 | **HTTPS obligatorio en producción** | Certificados **Let's Encrypt** gestionados y renovados automáticamente por **Certbot** en el entorno AWS EC2 |
 | **Protección anti-spam** | **Cloudflare Turnstile** con verificación server-side del token en el endpoint público `/api/contacto`. Desactivado automáticamente si no hay claves reales (entorno de desarrollo) |
 | **Sanitización de inputs** | **Eloquent ORM** usa *prepared statements* internamente, eliminando el riesgo de SQL Injection en todas las consultas |
