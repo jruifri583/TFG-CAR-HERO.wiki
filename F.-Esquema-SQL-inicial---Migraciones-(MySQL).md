@@ -27,6 +27,18 @@ CREATE TABLE users (
     FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 
+-- TABLA: direcciones
+CREATE TABLE direcciones (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    user_id       INT NOT NULL,
+    alias         VARCHAR(100) NULL,
+    direccion     VARCHAR(255) NOT NULL,
+    ciudad        VARCHAR(100) NULL,
+    codigo_postal VARCHAR(10)  NULL,
+    created_at TIMESTAMP, updated_at TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- TABLA: vehiculos
 CREATE TABLE vehiculos (
     id               INT AUTO_INCREMENT PRIMARY KEY,
