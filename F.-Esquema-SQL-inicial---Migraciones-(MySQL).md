@@ -31,7 +31,6 @@ CREATE TABLE users (
 CREATE TABLE direcciones (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     user_id       INT NOT NULL,
-    alias         VARCHAR(100) NULL,
     direccion     VARCHAR(255) NOT NULL,
     ciudad        VARCHAR(100) NULL,
     codigo_postal VARCHAR(10)  NULL,
