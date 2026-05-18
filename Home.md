@@ -25,6 +25,6 @@ Aplicación web integral para la gestión completa y trazabilidad en el servicio
 https://www.figma.com/design/DpgOvKCTrwQrMZQn446Nm3/CAR-HERO?node-id=0-1&p=f&t=3Xmj1IkrET5Go9OB-0
 
 ## Video demostrativo
-https://app.clipchamp.com/consumer/editor?driveId=4EC4776482F5C9CE&folderId=4EC4776482F5C9CE!sf07bea9ab4604c1ab009975ac843389a&itemId=4EC4776482F5C9CE!sf656e7939e7c4ee5ab84f7e7b79c9ee9
+https://drive.google.com/file/d/1RRtN5Iym75GgvZOpBWHpDxCMd8QSZrGd/view?usp=sharing
 
 
