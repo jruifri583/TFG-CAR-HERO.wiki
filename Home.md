@@ -9,7 +9,7 @@ Documentación en este wiki: funcionalidades, arquitectura, ER, API, despliegue 
 
 Email: [jruifri583@g.educaand.es](mailto:jruifri583@g.educaand.es)
 
-Repositorio: github.com/tu-usuario/car-hero
+Repositorio: [github.com/tu-usuario/car-hero](https://github.com/jruifri583/TFG-CAR-HERO)
 
 Fecha: 2025-12-10
 
