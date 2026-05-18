@@ -3,7 +3,8 @@
 La arquitectura de datos se ha diseñado siguiendo la **Tercera Forma Normal (3NF)** para garantizar la integridad y evitar redundancias. Cada entidad está implementada mediante un modelo Eloquent y su correspondiente migración, con las siguientes responsabilidades:
 
 *   **Roles**: Define los niveles de acceso al sistema (Administrador, Empleado, Cliente) mediante un campo `slug` único. Es la base del sistema de autorización basado en Policies y Middlewares.
-*   **Users** (Usuarios): Almacena la identidad y datos de contacto. Incluye campos de geolocalización personalizada (`ciudad`, `codigo_postal`) y mantiene una relación obligatoria con la tabla de roles.
+*   **Users** (Usuarios): Almacena la identidad y datos de contacto y mantiene una relación obligatoria con la tabla de roles.
+*   **Direcciones**: Almacena las direcciones de los contactos. Incluye campos de geolocalización personalizada (`ciudad`, `codigo_postal`) y mantiene una relación obligatoria con la tabla de users.
 *   **Vehículos**: Representa el garaje digital del cliente. Almacena datos técnicos (`matricula`, `vin`, `marca`, `modelo`, `año`) y la fecha de la última inspección para facilitar el seguimiento preventivo.
 *   **Solicitudes**: Entidad central que coordina el servicio. Relaciona a clientes, empleados y vehículos, gestionando el ciclo de vida mediante una **máquina de estados** y capturando coordenadas geográficas detalladas.
 *   **Estados**: Tabla catálogo que rige el flujo operativo (Pendiente, En Recogida, En ITV, etc.). Los cambios de estado disparan eventos automáticos en el backend (ej. registro de horas o actualización de vehículo).
