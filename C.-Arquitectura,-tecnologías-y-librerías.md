@@ -159,44 +159,44 @@ Se ha configurado deliberadamente la caducidad del token a **720 minutos (12 hor
 
 Para garantizar que **CAR-HERO** funcione de manera estable, segura y escalable en producción, se ha optado por una arquitectura basada en contenedores **Docker** desplegada sobre una instancia en la nube de **Amazon Web Services (AWS)**.
 A continuación se detalla el diseño de la infraestructura, los contenedores utilizados y los pasos para realizar el despliegue.
-#### 1. Diseño de la Infraestructura en AWS
+#### Diseño de la Infraestructura en AWS
 El despliegue se realiza sobre una instancia **AWS EC2 (Elastic Compute Cloud)** (habitualmente una instancia de la capa gratuita como `t2.micro` o `t3.micro` con Ubuntu Server).
 *   **Grupo de Seguridad (Security Group):** Se han configurado reglas de entrada específicas para permitir únicamente el tráfico necesario:
     *   **Puerto 80 (HTTP):** Para redirigir automáticamente las peticiones web no seguras a HTTPS.
     *   **Puerto 443 (HTTPS):** Canal seguro y encriptado principal para el acceso de los usuarios y las peticiones de la API.
     *   **Puerto 22 (SSH):** Para la administración y mantenimiento del servidor de forma remota.
 ---
-#### 2. Arquitectura de Contenedores (Docker Compose de Producción)
+#### Arquitectura de Contenedores (Docker Compose de Producción)
 Para aislar y coordinar los servicios en producción, se utiliza el archivo `docker-compose.prod.yml` que levanta los siguientes contenedores interconectados bajo una red interna puente (`carhero_network`):
 
-* **2.1 `frontend` (carhero_frontend):**
+* **1 `frontend` (carhero_frontend):**
     * **Tecnología:** React + Vite, empaquetado en un servidor web **Nginx**.
     * **Función:** Sirve los archivos estáticos optimizados de la interfaz de usuario en los puertos estándar `80` y `443`.
     * **Seguridad:** Monta los volúmenes del certificado SSL de Let's Encrypt para asegurar la conexión HTTPS.
 
-* **2.2 `backend` (carhero_backend):**
+* **2 `backend` (carhero_backend):**
     * **Tecnología:** Laravel (PHP-FPM) + Nginx interno.
     * **Función:** Ejecuta la lógica de negocio y expone los endpoints REST. Se comunica internamente con la base de datos y la cola de tareas (Queue Worker).
 
-* **2.3 `db` (carhero_mysql):**
+* **3 `db` (carhero_mysql):**
     * **Tecnología:** MySQL 8.0.
     * **Función:** Almacenamiento persistente de datos. No expone puertos al exterior por seguridad; solo es accesible desde el contenedor `backend` en la red interna.
 
-* **2.4 `certbot` (carhero_certbot):**
+* **4 `certbot` (carhero_certbot):**
     * **Tecnología:** Certbot (Let's Encrypt).
     * **Función:** Tarea en segundo plano encargada de solicitar y renovar de forma automática los certificados SSL cada 12 horas.
 ---
-#### 3. Proceso de Despliegue en el Servidor EC2
+#### Proceso de Despliegue en el Servidor EC2
 Una vez configurada la instancia de AWS EC2 y habiéndose conectado por SSH, el flujo de despliegue consiste en los siguientes pasos:
 Instalar Docker y Docker Compose en la máquina virtual y clonar el repositorio.
 
-* **3.1 Configurar las variables de entorno de producción**  
+* **1 Configurar las variables de entorno de producción**  
   Configurar adecuadamente variables críticas como APP_KEY, APP_URL, MYSQL_ROOT_PASSWORD, credenciales de Resend para correos, e integraciones externas (Google Client ID, Turnstile Site Key).
 
-* **3.2 Construir e iniciar los contenedores**  
+* **2 Construir e iniciar los contenedores**  
   Construir las imágenes optimizadas para producción e iniciar los servicios.
 
-* **3.3 Generación inicial del certificado SSL**  
+* **3 Generación inicial del certificado SSL**  
   Ejecutar Certbot para obtener el certificado SSL seguro para el dominio configurado. Nginx recargará la configuración una vez generado para empezar a servir bajo https://.
 
 
