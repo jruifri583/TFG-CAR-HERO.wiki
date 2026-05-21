@@ -192,13 +192,13 @@ Instalar Docker y Docker Compose en la máquina virtual y clonar el repositorio:
 git clone <URL-del-repositorio> TFG-CAR-HERO
 cd TFG-CAR-HERO
 * **3.1 Configurar las variables de entorno de producción**
-* **Configurar adecuadamente variables críticas como APP_KEY, APP_URL, MYSQL_ROOT_PASSWORD, credenciales de Resend para correos, e integraciones externas (Google Client ID, Turnstile Site Key).
+Configurar adecuadamente variables críticas como APP_KEY, APP_URL, MYSQL_ROOT_PASSWORD, credenciales de Resend para correos, e integraciones externas (Google Client ID, Turnstile Site Key).
 
 * **3.2 Construir e iniciar los contenedores**
-* **Construir las imágenes optimizadas para producción e iniciar los servicios
+Construir las imágenes optimizadas para producción e iniciar los servicios
 
 * **3.3 Generación inicial del certificado SSL**
-* **Ejecutar Certbot para obtener el certificado SSL seguro para el dominio configurado. Nginx recargará la configuración una vez generado para empezar a servir bajo https://.
+Ejecutar Certbot para obtener el certificado SSL seguro para el dominio configurado. Nginx recargará la configuración una vez generado para empezar a servir bajo https://.
 
 
 
