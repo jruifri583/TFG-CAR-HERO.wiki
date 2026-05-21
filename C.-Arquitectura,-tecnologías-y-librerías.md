@@ -184,9 +184,7 @@ Para aislar y coordinar los servicios en producción, se utiliza el archivo [doc
 ---
 #### 3. Proceso de Despliegue en el Servidor EC2
 Una vez configurada la instancia de AWS EC2 y habiéndose conectado por SSH, el flujo de despliegue consiste en los siguientes pasos:
-#### Paso 1: Clonar el proyecto e instalar dependencias de Docker
 Instalar Docker y Docker Compose en la máquina virtual y clonar el repositorio:
-```bash
 git clone <URL-del-repositorio> TFG-CAR-HERO
 cd TFG-CAR-HERO
 #### 4. Configurar las variables de entorno de producción
