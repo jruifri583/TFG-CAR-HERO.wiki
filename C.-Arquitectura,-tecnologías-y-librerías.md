@@ -169,12 +169,12 @@ El despliegue se realiza sobre una instancia **AWS EC2 (Elastic Compute Cloud)**
 #### 2. Arquitectura de Contenedores (Docker Compose de Producción)
 Para aislar y coordinar los servicios en producción, se utiliza el archivo [docker-compose.prod.yml](file:///c:/Users/david/Documents/TFG-CAR-HERO/docker-compose.prod.yml) que levanta los siguientes contenedores interconectados bajo una red interna puente (`carhero_network`):
 2.1  **`frontend` (carhero_frontend):**
-    *   **Tecnología:** React + Vite, empaquetado en un servidor web **Nginx**.
-    *   **Función:** Sirve los archivos estáticos optimizados de la interfaz de usuario en los puertos estándar `80` y `443`.
-    *   **Seguridad:** Monta los volúmenes del certificado SSL de Let's Encrypt para asegurar la conexión HTTPS.
+       **Tecnología:** React + Vite, empaquetado en un servidor web **Nginx**.
+       **Función:** Sirve los archivos estáticos optimizados de la interfaz de usuario en los puertos estándar `80` y `443`.
+       **Seguridad:** Monta los volúmenes del certificado SSL de Let's Encrypt para asegurar la conexión HTTPS.
 2.2  **`backend` (carhero_backend):**
-    *   **Tecnología:** Laravel (PHP-FPM) + Nginx interno.
-    *   **Función:** Ejecuta la lógica de negocio y expone los endpoints REST. Se comunica internamente con la base de datos y la cola de tareas (Queue Worker).
+       **Tecnología:** Laravel (PHP-FPM) + Nginx interno.
+       **Función:** Ejecuta la lógica de negocio y expone los endpoints REST. Se comunica internamente con la base de datos y la cola de tareas (Queue Worker).
 2.3  **`db` (carhero_mysql):**
     *   **Tecnología:** MySQL 8.0.
     *   **Función:** Almacenamiento persistente de datos. No expone puertos al exterior por seguridad; solo es accesible desde el contenedor `backend` en la red interna.
