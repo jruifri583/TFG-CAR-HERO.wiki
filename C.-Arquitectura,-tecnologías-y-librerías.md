@@ -181,7 +181,20 @@ Para aislar y coordinar los servicios en producción, se utiliza el archivo [doc
 4.  **`certbot` (carhero_certbot):**
     *   **Tecnología:** Certbot (Let's Encrypt).
     *   **Función:** Tarea en segundo plano encargada de solicitar y renovar de forma automática los certificados SSL cada 12 horas.
-
+---
+#### 3. Proceso de Despliegue en el Servidor EC2
+Una vez configurada la instancia de AWS EC2 y habiéndose conectado por SSH, el flujo de despliegue consiste en los siguientes pasos:
+#### Paso 1: Clonar el proyecto e instalar dependencias de Docker
+Instalar Docker y Docker Compose en la máquina virtual y clonar el repositorio:
+```bash
+git clone <URL-del-repositorio> TFG-CAR-HERO
+cd TFG-CAR-HERO
+#### 4. Configurar las variables de entorno de producción
+Configurar adecuadamente variables críticas como APP_KEY, APP_URL, MYSQL_ROOT_PASSWORD, credenciales de Resend para correos, e integraciones externas (Google Client ID, Turnstile Site Key).
+#### 5. Construir e iniciar los contenedores
+Construir las imágenes optimizadas para producción e iniciar los servicios
+#### 6. Generación inicial del certificado SSL
+Ejecutar Certbot para obtener el certificado SSL seguro para el dominio configurado. Nginx recargará la configuración una vez generado para empezar a servir bajo https://.
 
 
 
