@@ -20,7 +20,6 @@ La arquitectura de datos se ha diseñado siguiendo la **Tercera Forma Normal (3N
 2.  **Generación de Registros**: Los Historiales y Pagos se generan automáticamente mediante `SolicitudService` al cumplirse ciertas precondiciones del flujo, garantizando que nunca exista una solicitud finalizada sin su registro financiero y técnico asociado.
 
 ### D.2 Diagrama ER
-![Diagrama ER](https://raw.githubusercontent.com/jruifri583/TFG-CAR-HERO/main/er_diagram_carhero.png)
 
 
 <img width="1024" height="1024" alt="er_diagram_carhero" src="https://github.com/user-attachments/assets/0b6deff1-b991-45a9-9c6b-d330db0f1872" />
