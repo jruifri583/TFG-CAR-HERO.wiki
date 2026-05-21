@@ -12,3 +12,4 @@
 - **Sincronización con Calendarios**: Integración para exportar las fechas de las citas programadas a Google Calendar, Apple Calendar u Outlook de forma automática para clientes y personal.
 - **Seguridad Avanzada (2FA)**: Implementar autenticación de doble factor para roles críticos (Administrador y Empleado) mediante **Laravel Fortify** o códigos de acceso temporales (TOTP).
 - **Internacionalización (i18n)**: Implementar `react-i18next` para escalar el producto a distintos idiomas (Inglés, Alemán, etc.) sin duplicar componentes ni lógica de interfaz.
+- **Arquitectura Cloud Nativa en AWS**: Evolucionar el despliegue actual hacia servicios gestionados independientes (ECS/EC2, RDS, S3 y ECR) para eliminar el punto único de fallo, delegar copias de seguridad y automatizar el escalado elástico...
