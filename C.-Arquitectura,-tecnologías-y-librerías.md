@@ -160,7 +160,7 @@ Se ha configurado deliberadamente la caducidad del token a **720 minutos (12 hor
 Para garantizar que **CAR-HERO** funcione de manera estable, segura y escalable en producción, se ha optado por una arquitectura basada en contenedores **Docker** desplegada sobre una instancia en la nube de **Amazon Web Services (AWS)**.
 A continuación se detalla el diseño de la infraestructura, los contenedores utilizados y los pasos para realizar el despliegue.
 #### Diseño de la Infraestructura en AWS
-El despliegue se realiza sobre una instancia **AWS EC2 (Elastic Compute Cloud)** (habitualmente una instancia de la capa gratuita como `t2.micro` o `t3.micro` con Ubuntu Server).
+El despliegue se realiza sobre una instancia **AWS EC2 (Elastic Compute Cloud)** (instancia de la capa gratuita `t3.micro` con Ubuntu Server).
 *   **Grupo de Seguridad (Security Group):** Se han configurado reglas de entrada específicas para permitir únicamente el tráfico necesario:
     *   **Puerto 80 (HTTP):** Para redirigir automáticamente las peticiones web no seguras a HTTPS.
     *   **Puerto 443 (HTTPS):** Canal seguro y encriptado principal para el acceso de los usuarios y las peticiones de la API.
