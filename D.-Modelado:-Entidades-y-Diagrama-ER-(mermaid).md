@@ -15,9 +15,7 @@ La arquitectura de datos se ha diseñado siguiendo la **Tercera Forma Normal (3N
 *   **Mensajes de Contacto**: Gestiona las comunicaciones de la landing page. Permite al administrador leer, marcar como leído y almacenar la respuesta enviada al remitente.
 *   **Personal Access Tokens**: Tabla técnica requerida por **Laravel Sanctum** para la gestión de sesiones seguras y persistencia del estado de autenticación.
 
-#### Notas sobre Integridad y Automatismos
-1.  **Integridad Referencial**: Se aplica política de **borrado en cascada (CASCADE)** en entidades dependientes (Vehículos, Solicitudes) para evitar registros huérfanos si se elimina un usuario del sistema.
-2.  **Generación de Registros**: Los Historiales y Pagos se generan automáticamente mediante `SolicitudService` al cumplirse ciertas precondiciones del flujo, garantizando que nunca exista una solicitud finalizada sin su registro financiero y técnico asociado.
+
 
 ### D.2 Diagrama ER
 
