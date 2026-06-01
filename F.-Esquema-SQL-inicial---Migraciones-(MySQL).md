@@ -49,7 +49,9 @@ CREATE TABLE vehiculos (
     kilometros       INT NULL,
     fecha_ultima_itv DATE NULL,
     imagen           VARCHAR(255) NULL,
-    created_at TIMESTAMP, updated_at TIMESTAMP,
+    created_at TIMESTAMP, 
+    updated_at TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
@@ -87,12 +89,14 @@ CREATE TABLE solicitudes (
     hora_entrega      DATETIME NULL,
     importe_cobro     DECIMAL(10,2) NULL,
     notas             TEXT NULL,
-    created_at TIMESTAMP, updated_at TIMESTAMP,
+    created_at TIMESTAMP, 
+    updated_at TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
     FOREIGN KEY (user_cliente_id)  REFERENCES users(id) ON DELETE SET NULL,
     FOREIGN KEY (user_empleado_id) REFERENCES users(id) ON DELETE SET NULL,
     FOREIGN KEY (vehiculo_id)      REFERENCES vehiculos(id) ON DELETE CASCADE,
     FOREIGN KEY (estado_id)        REFERENCES estados(id),
-    FOREIGN KEY (resolucion_id)    REFERENCES resoluciones(id)
+    FOREIGN KEY (resolucion_id)    REFERENCES resoluciones(id) ON DELETE SET NULL
 );
 
 -- TABLA: metodos_pago
