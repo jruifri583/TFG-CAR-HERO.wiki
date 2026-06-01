@@ -20,7 +20,9 @@ CREATE TABLE users (
     imagen        VARCHAR(255) NULL,
     rol_id        INT NOT NULL DEFAULT 3,
     activo        BOOLEAN DEFAULT TRUE,
-    created_at TIMESTAMP, updated_at TIMESTAMP,
+    created_at TIMESTAMP, 
+    updated_at TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
     FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 
